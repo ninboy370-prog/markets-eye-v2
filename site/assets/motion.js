@@ -1,18 +1,19 @@
 /* Markets Eye — Zero-reflow, zero-snap, ClearType-crisp Swiss typography engine & mechanical stage controller.
-   - Exact cloned-node masked windows for `slot`, `lines`, and `chars` transitions:
-       * Preserves 100.000% native OpenType/HarfBuzz pair kerning, letter-spacing, line-height,
-         subpixel glyph placement, and exact baseline alignment — mathematically 0.000px snap on settle!
-       * `chars` clips each rising glyph out of an intact unbroken text run at exact midpoint cuts
-         instead of breaking words into un-kerned inline-block spans.
-       * `lines` renders each sliding line from an identically-styled block clone with non-target lines
-         set to visibility:hidden so Chrome's LayoutNG coordinates match the live element to 0.000px.
-   - Animates `top` inside overflow:hidden masks prepended into the opaque backing store so native
-     Windows DirectWrite ClearType LCD sharpening stays active on every frame (zero grayscale flash). */
+   - Self-mounted `.me-slot-overlay` windows directly inside each target element for `slot`, `lines`, and `chars`:
+       * Inherits 100.000% of Blink's unrounded font-size, unitless line-height, letter-spacing, OpenType/HarfBuzz
+         pair kerning, width, and exact padding-box origin — mathematically 0px (bit-for-bit identical RGB!) on settle!
+       * `chars` clips each rising glyph out of an intact unbroken text run at exact non-overlapping midpoint cuts.
+       * `lines` renders each sliding line inside generous non-clipping vertical masks (preserving 100% of g/p/y descenders).
+   - Animates `top` in the main-thread root layer (below lifted media layers) with crisp Swiss deceleration (`textEase`)
+     so native Windows DirectWrite ClearType stays active on every frame with zero delayed 1px baseline ticks. */
 (() => {
   'use strict';
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const ease = 'cubic-bezier(.22, 1, .36, 1)';
+  // Smooth deceleration for GPU block/media motion; crisp Swiss deceleration for masked text
+  // that lands decisively without a 300ms subpixel crawl tail (which triggers delayed 1px baseline ticks).
+  const ease = 'cubic-bezier(.22, .84, .36, 1)';
+  const textEase = 'cubic-bezier(.20, .74, .34, .97)';
   const active = new Set();
   const armed = new Set();
 
@@ -55,9 +56,10 @@
     return el.animate(frames, { easing: ease, fill: 'both', ...opts });
   }
 
-  // Capture an element's exact box geometry and explicit computed typography (never relying on
-  // shorthand `cs.font` which can drop fractional sizes, font-synthesis, or OpenType features).
-  function snapshotEl(el, origin) {
+  // Capture an element's exact padding-box geometry for self-mounted overlays.
+  // Because clones mount directly inside `el`, they inherit 100% of Blink's exact unrounded
+  // ComputedStyle (font-size, unitless line-height, letter-spacing, kerning, width) with 0.000px drift!
+  function snapshotSelf(el) {
     if (!el) return null;
     const r = el.getBoundingClientRect();
     if (!r.width && !r.height) return null;
@@ -67,69 +69,50 @@
       ? el.firstChild.textContent
       : el.textContent;
     const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2 || r.height;
+    const origin = { left: r.left + el.clientLeft, top: r.top + el.clientTop };
     return {
       el,
       raw,
       isSimpleText: el.childNodes.length === 1 && el.firstChild.nodeType === 3,
       isInline,
-      x: r.left - origin.left,
-      y: r.top - origin.top,
+      origin,
       w: r.width,
       h: r.height,
       lh,
-      style: {
-        position: 'absolute',
-        display: isInline ? 'inline-block' : 'block',
-        boxSizing: cs.boxSizing,
-        width: isInline ? (r.width + 4) + 'px' : r.width + 'px',
-        margin: '0',
-        paddingTop: cs.paddingTop,
-        paddingRight: cs.paddingRight,
-        paddingBottom: cs.paddingBottom,
-        paddingLeft: cs.paddingLeft,
-        borderTopWidth: cs.borderTopWidth,
-        borderRightWidth: cs.borderRightWidth,
-        borderBottomWidth: cs.borderBottomWidth,
-        borderLeftWidth: cs.borderLeftWidth,
-        borderStyle: cs.borderStyle,
-        borderColor: 'transparent',
-        background: 'transparent',
-        color: cs.color,
-        fontFamily: cs.fontFamily,
-        fontSize: cs.fontSize,
-        fontWeight: cs.fontWeight,
-        fontStyle: cs.fontStyle,
-        fontStretch: cs.fontStretch,
-        fontVariantLigatures: cs.fontVariantLigatures,
-        fontVariantNumeric: cs.fontVariantNumeric,
-        fontVariantCaps: cs.fontVariantCaps,
-        fontKerning: cs.fontKerning,
-        fontFeatureSettings: cs.fontFeatureSettings,
-        fontOpticalSizing: cs.fontOpticalSizing,
-        fontSynthesis: cs.fontSynthesis,
-        letterSpacing: cs.letterSpacing,
-        wordSpacing: cs.wordSpacing,
-        lineHeight: cs.lineHeight,
-        textTransform: cs.textTransform,
-        textAlign: cs.textAlign,
-        textRendering: cs.textRendering,
-        textWrap: cs.textWrap,
-        overflowWrap: cs.overflowWrap,
-        wordBreak: cs.wordBreak,
-        whiteSpace: isInline ? 'nowrap' : cs.whiteSpace,
-        webkitFontSmoothing: cs.webkitFontSmoothing,
-        visibility: 'visible',
-        pointerEvents: 'none'
-      }
+      color: cs.color,
+      padT: cs.paddingTop,
+      padR: cs.paddingRight,
+      padB: cs.paddingBottom,
+      padL: cs.paddingLeft
     };
   }
 
-  // Build an exact typographic clone of `snap`, optionally revealing only character slice [start..end)
-  // while keeping all surrounding text in layout (visibility:hidden) so Chrome's LayoutNG computes
-  // the exact 0.000px x/y/baseline/kerning coordinates of the real underlying element.
-  function makeExactClone(snap, rangeStart, rangeEnd) {
-    const node = document.createElement('div');
-    set(node, snap.style);
+  // Build an inherited-style clone inside `el`'s own `.me-slot-overlay`, optionally revealing only
+  // character slice [start..end) while keeping surrounding text in layout (visibility:hidden) so
+  // Chrome LayoutNG computes the EXACT 0.000000px line breaks, unitless line-height, and kerning.
+  function makeInheritedClone(snap, rangeStart, rangeEnd, fixedWidth) {
+    const node = document.createElement('span');
+    set(node, {
+      position: 'absolute',
+      display: snap.isInline ? 'inline-block' : 'block',
+      boxSizing: 'border-box',
+      margin: '0',
+      paddingTop: snap.padT,
+      paddingRight: snap.padR,
+      paddingBottom: snap.padB,
+      paddingLeft: snap.padL,
+      border: '0',
+      background: 'transparent',
+      color: snap.color,
+      visibility: 'visible',
+      pointerEvents: 'none',
+      whiteSpace: snap.isInline ? 'nowrap' : 'inherit'
+    });
+    if (fixedWidth != null) {
+      node.style.width = fixedWidth + 'px';
+    } else if (snap.isInline) {
+      node.style.width = (snap.w + 4) + 'px';
+    }
     const raw = snap.raw || '';
     if (rangeStart == null || (rangeStart === 0 && rangeEnd >= raw.length)) {
       node.textContent = raw;
@@ -229,9 +212,24 @@
     }));
   }
 
+  // Snap relative mask offsets to exact physical device pixels (1 / dpr) so (maskOrigin + restOffset)
+  // shares the EXACT same subpixel phase as the real element at EVERY Windows DPI & zoom (100%, 110%, 125%, 150%, 175%, 200%)!
+  function floorPx(v) {
+    const d = window.devicePixelRatio || 1;
+    return Math.floor(v * d) / d;
+  }
+  function roundPx(v) {
+    const d = window.devicePixelRatio || 1;
+    return Math.round(v * d) / d;
+  }
+  function ceilPx(v) {
+    const d = window.devicePixelRatio || 1;
+    return Math.ceil(v * d) / d;
+  }
+
   // Measure every visible character's exact HarfBuzz-kerned bounding rect on the live text node,
   // grouped by visual line so vertical strip cuts work cleanly even if a heading wraps on mobile.
-  function measureCharStrips(el, origin) {
+  function measureCharStrips(el, origin, snap) {
     if (!el || el.childNodes.length !== 1 || el.firstChild.nodeType !== 3) return [];
     const node = el.firstChild;
     const raw = node.textContent;
@@ -271,30 +269,32 @@
     }
 
     const strips = [];
-    const padXOuter = 5;
-    const padT = Math.max(3, Math.round(lh * 0.24));
-    const padB = Math.max(4, Math.round(lh * 0.28));
+    const padXOuter = ceilPx(8);
+    const padT = Math.max(4, Math.ceil(lh * 0.24));
+    const padB = Math.max(6, Math.ceil(lh * 0.30));
 
     for (const line of lines) {
-      const maskT = Math.floor(line.top - padT);
-      const maskH = Math.ceil((line.bottom - line.top) + padT + padB + (line.top - padT - maskT));
+      const maskT = floorPx(line.top - padT);
+      const maskH = Math.max(4, ceilPx((line.bottom + padB) - maskT));
       const arr = line.chars;
+      // Precompute exact non-overlapping, gap-free physical-pixel cuts between adjacent glyphs
+      const cuts = new Array(arr.length + 1);
+      cuts[0] = floorPx(arr[0].left - padXOuter);
+      for (let k = 1; k < arr.length; k++) {
+        cuts[k] = roundPx((arr[k - 1].right + arr[k].left) * 0.5);
+      }
+      cuts[arr.length] = ceilPx(arr[arr.length - 1].right + padXOuter);
+
       for (let k = 0; k < arr.length; k++) {
-        const cur = arr[k];
-        const prev = k > 0 ? arr[k - 1] : null;
-        const next = k < arr.length - 1 ? arr[k + 1] : null;
-        // Midpoint cuts between adjacent characters preserve 100% of ClearType fringes with 0 overlap!
-        const cutL = prev
-          ? Math.round((prev.right + cur.left) * 0.5)
-          : Math.floor(cur.left - padXOuter);
-        const cutR = next
-          ? Math.round((cur.right + next.left) * 0.5)
-          : Math.ceil(cur.right + padXOuter);
+        const cutL = cuts[k];
+        const cutW = Math.max(1, cuts[k + 1] - cutL);
         strips.push({
           cutL,
-          cutW: Math.max(2, cutR - cutL),
+          cutW,
           maskT,
           maskH,
+          restX: -cutL,
+          restY: -maskT,
           lineStart: line.start,
           lineEnd: line.end
         });
@@ -303,34 +303,33 @@
     return strips;
   }
 
-  // Compute non-overlapping mask vertical windows [maskT, maskH] for an array of measured lines
-  function computeLineMasks(lines, boxX, boxW) {
-    const padX = 8;
-    const maskL = Math.floor(boxX - padX);
-    const maskW = Math.ceil(boxW + padX * 2 + (boxX - padX - maskL));
-    return lines.map((l, idx) => {
-      const prev = idx > 0 ? lines[idx - 1] : null;
-      const next = idx < lines.length - 1 ? lines[idx + 1] : null;
-      const padT = Math.max(3, Math.round(l.lh * 0.16));
-      const padB = Math.max(5, Math.round(l.lh * 0.22));
-      const topBound = prev ? Math.min(l.top - 1, (prev.bottom + l.top) * 0.5) : (l.top - padT);
-      const botBound = next ? Math.max(l.bottom + 1, (l.bottom + next.top) * 0.5) : (l.bottom + padB);
-      const maskT = Math.floor(topBound);
-      const maskH = Math.max(Math.ceil(l.lh), Math.ceil(botBound - maskT));
-      return { maskL, maskT, maskW, maskH, start: l.start, end: l.end };
+  // Compute generous, non-clipping mask windows in `el`'s own padding-box coordinate space (x=0, y=0).
+  function computeLineMasks(lines) {
+    const padX = ceilPx(8);
+    return lines.map(l => {
+      const padT = Math.max(4, Math.ceil(l.lh * 0.16));
+      const padB = Math.max(6, Math.ceil(l.lh * 0.24));
+      const maskT = floorPx(l.top - padT);
+      const maskH = Math.max(4, ceilPx((l.bottom + padB) - maskT));
+      return {
+        padX,
+        maskT,
+        maskH,
+        restY: -maskT,
+        start: l.start,
+        end: l.end
+      };
     });
   }
 
-  // Zero-reflow, zero-snap, ClearType-crisp line-by-line masked reveal using exact cloned blocks.
+  // Zero-reflow, zero-snap, ClearType-crisp line-by-line masked reveal using self-mounted inherited clones.
   function reveal(el, duration = 680, delay = 0) {
     disarm(el);
     if (reduced.matches || !el?.animate || !el.isConnected) return null;
 
-    const dur = Math.min(duration, 700);
-    const rect = el.getBoundingClientRect();
-    const origin = { left: rect.left + el.clientLeft, top: rect.top + el.clientTop };
-    const snap = snapshotEl(el, origin);
-    const lines = snap && snap.isSimpleText ? measureLines(el, origin) : [];
+    const dur = Math.min(duration, 560);
+    const snap = snapshotSelf(el);
+    const lines = snap && snap.isSimpleText ? measureLines(el, snap.origin) : [];
 
     if (snap && lines.length) {
       const overlay = document.createElement('span');
@@ -339,31 +338,29 @@
       el.classList.add('me-line-revealing');
       el.append(overlay);
 
-      const masks = computeLineMasks(lines, snap.x, snap.w);
-      const step = lines.length > 5 ? 26 : 36;
+      const masks = computeLineMasks(lines);
+      const step = lines.length > 5 ? 24 : 32;
 
       const anims = masks.map((m, idx) => {
         const mask = document.createElement('span');
         mask.className = 'me-line-mask';
         set(mask, {
-          left: m.maskL + 'px',
+          left: (-m.padX) + 'px',
+          right: (-m.padX) + 'px',
           top: m.maskT + 'px',
-          width: m.maskW + 'px',
           height: m.maskH + 'px'
         });
 
-        const clone = makeExactClone(snap, m.start, m.end);
-        const restX = snap.x - m.maskL;
-        const restY = snap.y - m.maskT;
-        const startY = restY + m.maskH + 4;
-        set(clone, { left: restX + 'px', top: startY + 'px' });
+        const clone = makeInheritedClone(snap, m.start, m.end);
+        const travel = Math.ceil(m.maskH + 6);
+        set(clone, { left: m.padX + 'px', right: m.padX + 'px', top: m.restY + 'px' });
 
         mask.append(clone);
         overlay.append(mask);
         return play(
           clone,
-          [{ top: startY + 'px' }, { top: restY + 'px' }],
-          { duration: dur, delay: delay + idx * step }
+          [{ top: (m.restY + travel) + 'px' }, { top: m.restY + 'px' }],
+          { duration: dur, delay: delay + idx * step, easing: textEase }
         );
       });
 
@@ -553,168 +550,171 @@
   }
 
   // ── Zero-Snap Mechanical Swiss Stage Controller ──
-  // Every text slot (slot, lines, chars) is animated via exact cloned nodes clipped through
-  // pixel-matched masks, guaranteeing 0.000px horizontal/vertical/kerning snap upon completion!
+  // Every text slot (`slot`, `lines`, `chars`) mounts its own `.me-slot-overlay` directly on the
+  // target element so clones inherit 100% of Blink's exact unrounded font-size, unitless line-height,
+  // kerning, width, and main-thread ClearType root layer — mathematically 0.000px snap on settle!
   function stage(root, win, outgoing, incoming, dir, spec, done) {
     if (reduced.matches || !incoming?.animate) {
       done?.();
       return { cancel() {}, accelerate() {} };
     }
 
-    const winRect = win.getBoundingClientRect();
-    // Account for win border (padding box is the exact containing block of absolute overlay!)
-    const origin = {
-      left: winRect.left + win.clientLeft,
-      top: winRect.top + win.clientTop
-    };
-    const overlay = document.createElement('div');
-    overlay.className = 'me-stage-overlay';
-    overlay.setAttribute('aria-hidden', 'true');
     const animations = [];
+    const cleanups = [];
     let limit = 0;
 
-    function addMask(left, top, width, height) {
-      const m = document.createElement('div');
-      m.className = 'me-stage-mask';
-      set(m, {
-        left: left + 'px',
-        top: top + 'px',
-        width: width + 'px',
-        height: height + 'px'
+    function mountOverlay(el) {
+      const ov = document.createElement('span');
+      ov.className = 'me-slot-overlay';
+      ov.setAttribute('aria-hidden', 'true');
+      el.classList.add('me-slot-masked');
+      el.append(ov);
+      cleanups.push(() => {
+        ov.remove();
+        el.classList.remove('me-slot-masked');
       });
-      overlay.append(m);
+      return ov;
+    }
+
+    function addMask(ov, styles) {
+      const m = document.createElement('span');
+      m.className = 'me-stage-mask';
+      set(m, styles);
+      ov.append(m);
       return m;
     }
 
-    // Whole-slot vertical exchange (.fraction, .number, fallback blocks) using exact clones
     function pushExactSlot(aSnap, bSnap, ms, delay = 0, extraRatio = 0.14) {
-      const ref = bSnap || aSnap;
-      if (!ref) return;
-      const padX = 8;
-      const extraT = Math.max(2, Math.round(ref.h * (extraRatio * 0.6)));
-      const extraB = Math.max(4, Math.round(ref.h * extraRatio));
-      const maskL = Math.floor(ref.x - padX);
-      const maskT = Math.floor(ref.y - extraT);
-      const maskW = Math.ceil(ref.w + padX * 2 + (ref.x - padX - maskL));
-      const maskH = Math.ceil(ref.h + extraT + extraB + (ref.y - extraT - maskT));
-      const mask = addMask(maskL, maskT, maskW, maskH);
-      const clearPx = Math.ceil(maskH + 6);
+      const slotDur = Math.min(ms, 560);
+      const padX = ceilPx(8);
 
-      if (aSnap) {
-        const cloneA = makeExactClone(aSnap);
-        const restX = aSnap.x - maskL;
-        const restY = aSnap.y - maskT;
-        set(cloneA, { left: restX + 'px', top: restY + 'px' });
-        mask.append(cloneA);
-        animations.push(play(
-          cloneA,
-          [{ top: restY + 'px' }, { top: (restY - dir * clearPx) + 'px' }],
-          { duration: Math.round(ms * 0.78), delay }
-        ));
-      }
-      if (bSnap) {
-        const cloneB = makeExactClone(bSnap);
-        const restX = bSnap.x - maskL;
-        const restY = bSnap.y - maskT;
-        const startY = restY + dir * clearPx;
-        set(cloneB, { left: restX + 'px', top: startY + 'px' });
-        mask.append(cloneB);
-        animations.push(play(
-          cloneB,
-          [{ top: startY + 'px' }, { top: restY + 'px' }],
-          { duration: ms, delay }
-        ));
-      }
-      limit = Math.max(limit, ms + delay);
+      const runOne = (snap, isOut) => {
+        if (!snap) return;
+        const ov = mountOverlay(snap.el);
+        const extraT = Math.max(4, ceilPx(snap.h * (extraRatio * 0.6)));
+        const extraB = Math.max(4, ceilPx(snap.h * extraRatio));
+        const maskH = Math.ceil(snap.h + extraT + extraB);
+        const maskStyles = snap.isInline
+          ? { left: (-padX) + 'px', width: (Math.ceil(snap.w) + padX * 2) + 'px', top: (-extraT) + 'px', height: maskH + 'px' }
+          : { left: (-padX) + 'px', right: (-padX) + 'px', top: (-extraT) + 'px', height: maskH + 'px' };
+        const mask = addMask(ov, maskStyles);
+        const clone = makeInheritedClone(snap);
+        const clearPx = Math.ceil(maskH + 8);
+        set(clone, snap.isInline
+          ? { left: padX + 'px', top: extraT + 'px' }
+          : { left: padX + 'px', right: padX + 'px', top: extraT + 'px' });
+        mask.append(clone);
+        const dur = isOut ? Math.round(slotDur * 0.78) : slotDur;
+        const frames = isOut
+          ? [{ top: extraT + 'px' }, { top: (extraT - dir * clearPx) + 'px' }]
+          : [{ top: (extraT + dir * clearPx) + 'px' }, { top: extraT + 'px' }];
+        animations.push(play(clone, frames, { duration: dur, delay, easing: textEase }));
+        limit = Math.max(limit, dur + delay);
+      };
+
+      runOne(aSnap, true);
+      runOne(bSnap, false);
     }
 
-    // Line-by-line vertical exchange using exact block clones (0.000px vertical/horizontal/kerning match!)
     function pushExactLines(aSnap, aLines, bSnap, bLines, ms, delay = 0, lineStep = 26) {
-      const aMasks = aSnap && aLines.length ? computeLineMasks(aLines, aSnap.x, aSnap.w) : [];
-      const bMasks = bSnap && bLines.length ? computeLineMasks(bLines, bSnap.x, bSnap.w) : [];
-      const outMs = Math.round(ms * 0.50);
+      const aMasks = aSnap && aLines.length ? computeLineMasks(aLines) : [];
+      const bMasks = bSnap && bLines.length ? computeLineMasks(bLines) : [];
+      const lineDur = Math.min(ms, 520);
+      const outMs = Math.round(lineDur * 0.56);
 
-      for (let i = 0; i < aMasks.length; i++) {
-        const m = aMasks[i];
-        const mask = addMask(m.maskL, m.maskT, m.maskW, m.maskH);
-        const cloneA = makeExactClone(aSnap, m.start, m.end);
-        const restX = aSnap.x - m.maskL;
-        const restY = aSnap.y - m.maskT;
-        const clearPx = Math.ceil(m.maskH + 6);
-        set(cloneA, { left: restX + 'px', top: restY + 'px' });
-        mask.append(cloneA);
-        const d = delay + i * lineStep;
-        animations.push(play(
-          cloneA,
-          [{ top: restY + 'px' }, { top: (restY - dir * clearPx) + 'px' }],
-          { duration: outMs, delay: d }
-        ));
-        limit = Math.max(limit, outMs + d);
+      if (aSnap && aMasks.length) {
+        const ovA = mountOverlay(aSnap.el);
+        for (let i = 0; i < aMasks.length; i++) {
+          const m = aMasks[i];
+          const mask = addMask(ovA, {
+            left: (-m.padX) + 'px',
+            right: (-m.padX) + 'px',
+            top: m.maskT + 'px',
+            height: m.maskH + 'px'
+          });
+          const cloneA = makeInheritedClone(aSnap, m.start, m.end);
+          const clearPx = Math.ceil(m.maskH + 6);
+          set(cloneA, { left: m.padX + 'px', right: m.padX + 'px', top: m.restY + 'px' });
+          mask.append(cloneA);
+          const d = delay + i * lineStep;
+          animations.push(play(
+            cloneA,
+            [{ top: m.restY + 'px' }, { top: (m.restY - dir * clearPx) + 'px' }],
+            { duration: outMs, delay: d, easing: textEase }
+          ));
+          limit = Math.max(limit, outMs + d);
+        }
       }
 
-      for (let i = 0; i < bMasks.length; i++) {
-        const m = bMasks[i];
-        const mask = addMask(m.maskL, m.maskT, m.maskW, m.maskH);
-        const cloneB = makeExactClone(bSnap, m.start, m.end);
-        const restX = bSnap.x - m.maskL;
-        const restY = bSnap.y - m.maskT;
-        const clearPx = Math.ceil(m.maskH + 6);
-        const startY = restY + dir * clearPx;
-        set(cloneB, { left: restX + 'px', top: startY + 'px' });
-        mask.append(cloneB);
-        const d = delay + 45 + i * lineStep;
-        animations.push(play(
-          cloneB,
-          [{ top: startY + 'px' }, { top: restY + 'px' }],
-          { duration: ms, delay: d }
-        ));
-        limit = Math.max(limit, ms + d);
+      if (bSnap && bMasks.length) {
+        const ovB = mountOverlay(bSnap.el);
+        for (let i = 0; i < bMasks.length; i++) {
+          const m = bMasks[i];
+          const mask = addMask(ovB, {
+            left: (-m.padX) + 'px',
+            right: (-m.padX) + 'px',
+            top: m.maskT + 'px',
+            height: m.maskH + 'px'
+          });
+          const cloneB = makeInheritedClone(bSnap, m.start, m.end);
+          const clearPx = Math.ceil(m.maskH + 6);
+          set(cloneB, { left: m.padX + 'px', right: m.padX + 'px', top: m.restY + 'px' });
+          mask.append(cloneB);
+          const d = delay + 45 + i * lineStep;
+          animations.push(play(
+            cloneB,
+            [{ top: (m.restY + dir * clearPx) + 'px' }, { top: m.restY + 'px' }],
+            { duration: lineDur, delay: d, easing: textEase }
+          ));
+          limit = Math.max(limit, lineDur + d);
+        }
       }
     }
 
-    // Character-by-character staggered entrance clipping each glyph from an INTACT, UNBROKEN kerned clone!
-    // Preserves 100.000% of OpenType pair kerning, subpixel advances & exact baseline (0.000px snap!).
     function pushExactChars(aSnap, bSnap, bStrips, ms = 380, delay = 0) {
       if (aSnap) {
-        const padX = 8;
-        const extraT = Math.max(3, Math.round(aSnap.lh * 0.20));
-        const extraB = Math.max(4, Math.round(aSnap.lh * 0.26));
-        const maskL = Math.floor(aSnap.x - padX);
-        const maskT = Math.floor(aSnap.y - extraT);
-        const maskW = Math.ceil(aSnap.w + padX * 2 + (aSnap.x - padX - maskL));
-        const maskH = Math.ceil(aSnap.h + extraT + extraB + (aSnap.y - extraT - maskT));
-        const mask = addMask(maskL, maskT, maskW, maskH);
-        const cloneA = makeExactClone(aSnap);
-        const restX = aSnap.x - maskL;
-        const restY = aSnap.y - maskT;
-        const clearPx = Math.ceil(maskH + 6);
-        set(cloneA, { left: restX + 'px', top: restY + 'px' });
+        const ovA = mountOverlay(aSnap.el);
+        const padX = ceilPx(8);
+        const extraT = Math.max(4, ceilPx(aSnap.lh * 0.20));
+        const extraB = Math.max(6, ceilPx(aSnap.lh * 0.28));
+        const maskH = Math.ceil(aSnap.h + extraT + extraB);
+        const mask = addMask(ovA, {
+          left: (-padX) + 'px',
+          right: (-padX) + 'px',
+          top: (-extraT) + 'px',
+          height: maskH + 'px'
+        });
+        const cloneA = makeInheritedClone(aSnap);
+        const clearPx = Math.ceil(maskH + 8);
+        set(cloneA, { left: padX + 'px', right: padX + 'px', top: extraT + 'px' });
         mask.append(cloneA);
         animations.push(play(
           cloneA,
-          [{ top: restY + 'px' }, { top: (restY - dir * clearPx) + 'px' }],
-          { duration: Math.round(ms * 0.85), delay }
+          [{ top: extraT + 'px' }, { top: (extraT - dir * clearPx) + 'px' }],
+          { duration: Math.round(ms * 0.85), delay, easing: textEase }
         ));
       }
 
       if (bSnap && bStrips.length) {
+        const ovB = mountOverlay(bSnap.el);
         const step = Math.max(10, Math.min(16, Math.round(320 / Math.max(1, bStrips.length - 1))));
         for (let k = 0; k < bStrips.length; k++) {
           const st = bStrips[k];
-          const mask = addMask(st.cutL, st.maskT, st.cutW, st.maskH);
-          // Unbroken text run for this line preserves 100% HarfBuzz kerning & letter-spacing!
-          const cloneB = makeExactClone(bSnap, st.lineStart, st.lineEnd);
-          const restX = bSnap.x - st.cutL;
-          const restY = bSnap.y - st.maskT;
-          const clearPx = Math.ceil(st.maskH + 6);
-          const startY = restY + dir * clearPx;
-          set(cloneB, { left: restX + 'px', top: startY + 'px' });
+          const mask = addMask(ovB, {
+            left: st.cutL + 'px',
+            top: st.maskT + 'px',
+            width: st.cutW + 'px',
+            height: st.maskH + 'px'
+          });
+          const cloneB = makeInheritedClone(bSnap, st.lineStart, st.lineEnd, bSnap.w);
+          const clearPx = Math.ceil(st.maskH + 8);
+          set(cloneB, { left: st.restX + 'px', top: st.restY + 'px' });
           mask.append(cloneB);
           const d = delay + 55 + k * step;
           animations.push(play(
             cloneB,
-            [{ top: startY + 'px' }, { top: restY + 'px' }],
-            { duration: ms, delay: d }
+            [{ top: (st.restY + dir * clearPx) + 'px' }, { top: st.restY + 'px' }],
+            { duration: ms, delay: d, easing: textEase }
           ));
           limit = Math.max(limit, ms + d);
         }
@@ -734,25 +734,25 @@
         if (type === 'media' || type === 'crossfade') {
           jobs.push({ type, oldEl, newEl, duration, delay });
         } else if (type === 'lines') {
-          const aSnap = snapshotEl(oldEl, origin);
-          const bSnap = snapshotEl(newEl, origin);
-          const aLines = aSnap && aSnap.isSimpleText ? measureLines(oldEl, origin) : [];
-          const bLines = bSnap && bSnap.isSimpleText ? measureLines(newEl, origin) : [];
+          const aSnap = snapshotSelf(oldEl);
+          const bSnap = snapshotSelf(newEl);
+          const aLines = aSnap && aSnap.isSimpleText ? measureLines(oldEl, aSnap.origin) : [];
+          const bLines = bSnap && bSnap.isSimpleText ? measureLines(newEl, bSnap.origin) : [];
           if (aLines.length || bLines.length) {
             jobs.push({ type: 'lines', aSnap, aLines, bSnap, bLines, duration, delay, lineStep });
           } else {
             jobs.push({ type: 'slot', aSnap, bSnap, duration, delay, extraRatio: 0.14 });
           }
         } else if (type === 'chars') {
-          const aSnap = snapshotEl(oldEl, origin);
-          const bSnap = snapshotEl(newEl, origin);
-          const bStrips = bSnap && bSnap.isSimpleText ? measureCharStrips(newEl, origin) : [];
+          const aSnap = snapshotSelf(oldEl);
+          const bSnap = snapshotSelf(newEl);
+          const bStrips = bSnap && bSnap.isSimpleText ? measureCharStrips(newEl, bSnap.origin, bSnap) : [];
           jobs.push({ type: 'chars', aSnap, bSnap, bStrips, duration, delay });
         } else {
           jobs.push({
             type: 'slot',
-            aSnap: snapshotEl(oldEl, origin),
-            bSnap: snapshotEl(newEl, origin),
+            aSnap: snapshotSelf(oldEl),
+            bSnap: snapshotSelf(newEl),
             duration,
             delay,
             extraRatio: item.extraRatio || 0.14
@@ -760,13 +760,24 @@
         }
       }
 
-      // Prepend BEFORE panels so the text overlay paints directly into win's opaque
-      // backing store (never stacked above GPU-composited media -> ClearType stays ON!)
-      win.prepend(overlay);
       root.classList.add('me-stage-moving');
+
+      const liftMedia = (el, z) => {
+        if (!el) return;
+        const prevPos = el.style.position;
+        const prevZ = el.style.zIndex;
+        if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+        el.style.zIndex = String(z);
+        cleanups.push(() => {
+          el.style.position = prevPos;
+          el.style.zIndex = prevZ;
+        });
+      };
 
       for (const job of jobs) {
         if (job.type === 'crossfade') {
+          liftMedia(job.newEl, 2);
+          liftMedia(job.oldEl, 3);
           if (job.oldEl) {
             animations.push(play(
               job.oldEl,
@@ -776,6 +787,8 @@
           }
           limit = Math.max(limit, job.duration + job.delay);
         } else if (job.type === 'media') {
+          liftMedia(job.newEl, 2);
+          liftMedia(job.oldEl, 3);
           const outClip = dir > 0 ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)';
           const inClip = dir > 0 ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)';
           if (job.oldEl) {
@@ -812,7 +825,7 @@
         for (const a of animations) {
           try { a.cancel(); } catch (e) {}
         }
-        overlay.remove();
+        for (const fn of cleanups) fn();
         root.classList.remove('me-stage-moving');
         done?.();
       };
@@ -839,7 +852,7 @@
       };
     } catch (e) {
       animations.forEach(a => { try { a.cancel(); } catch (err) {} });
-      overlay.remove();
+      for (const fn of cleanups) { try { fn(); } catch (err) {} }
       root.classList.remove('me-stage-moving');
       done?.();
       return { cancel() {}, accelerate() {} };

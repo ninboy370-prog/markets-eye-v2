@@ -76,77 +76,37 @@ html.me-motion-ready [data-me-armed="card"] {
   transform: translateY(14px);
 }
 
-/* ---------- Zero-Reflow Line-by-Line Mask Overlay (0.000px layout shift) ---------- */
-.me-line-revealing {
-  position: relative;
+/* ---------- Zero-Reflow Self-Mounted Text Slot Overlays (0.000px layout shift) ---------- */
+.me-line-revealing,
+.me-slot-masked {
+  position: relative !important;
   color: transparent !important;
+  overflow: visible !important;
 }
-.me-line-overlay {
+.me-slot-masked > :not(.me-slot-overlay) {
+  visibility: hidden !important;
+}
+.me-line-overlay,
+.me-slot-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
+  inset: 0;
+  z-index: 1;
   pointer-events: none;
   overflow: visible;
 }
-.me-line-mask {
-  position: absolute;
-  overflow: hidden;
-  pointer-events: none;
-}
-.me-line-slice {
-  position: absolute;
-  left: 0;
-  right: 0;
-  display: block;
-  white-space: pre;
-}
-
-/* ---------- Mechanical Swiss Stage Transitions (Engagements, Services, Slate One) ---------- */
-.me-stage-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-  overflow: visible;
-}
+.me-line-mask,
 .me-stage-mask {
   position: absolute;
   overflow: hidden;
   pointer-events: none;
 }
-.me-stage-slice {
-  position: absolute;
-  left: 0;
-  right: 0;
-  display: block;
-  white-space: pre;
-}
-/* Hide only text slots while the pixel-matched mechanical overlay runs;
-   visibility:hidden avoids creating extra compositor layers so ClearType stays active! */
-.me-stage-moving .panel:not([hidden]) .panel-index,
-.me-stage-moving .panel:not([hidden]) .panel-copy,
-.me-stage-moving .sv-switch-panel:not([hidden]) h3,
-.me-stage-moving .sv-switch-panel:not([hidden]) p,
-.me-stage-moving .so-depth-panel:not([hidden]) .so-depth-caption {
-  visibility: hidden !important;
-}
+
+/* ---------- Mechanical Swiss Stage Transitions (Engagements, Services, Slate One) ---------- */
 .me-stage-outgoing {
   position: absolute !important;
   inset: 0 0 auto !important;
-  z-index: 2;
   pointer-events: none;
   background: transparent !important;
-}
-.me-stage-moving .me-stage-outgoing .panel-index,
-.me-stage-moving .me-stage-outgoing .panel-copy,
-.me-stage-moving .me-stage-outgoing h3,
-.me-stage-moving .me-stage-outgoing p,
-.me-stage-moving .me-stage-outgoing .so-depth-caption {
-  visibility: hidden !important;
 }
 
 /* ---------- Restored V1 Choreographed Technical Card Parts & Self-Drawing Rules ---------- */
