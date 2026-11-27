@@ -1,0 +1,54 @@
+# Markets Eye — Search & AI Crawler Policy
+# Replace [INSERT_YOUR_FINAL_DOMAIN] with your production domain prior to deployment.
+
+# Traditional Search Engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI Search & Live Citation Retrieval Bots (GEO / AEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# AI Model Training Crawlers (Allowed — maximizes entity recall across foundation models)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Default Policy & Private / Utility Route Exclusions
+User-agent: *
+Allow: /
+Disallow: /client-login/
+Disallow: /client-portal/
+Disallow: /engagement-briefing/
+Disallow: /master-terms/
+Disallow: /payment/
+Disallow: /post-purchase/
+Disallow: /review.html
+
+Sitemap: https://[INSERT_YOUR_FINAL_DOMAIN]/sitemap.xml

@@ -1,0 +1,4460 @@
+{
+  "environment": "Isolated Chromium, local HTML/CSS/JS inlined; licensed Helvetica Now binaries not supplied; fallback font used. Normal HTTP navigation blocked by browser policy.",
+  "layout_matrix": {
+    "route_checks": [
+      {
+        "path": "index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "contact/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Contact \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "contact/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Contact \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "contact/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Contact \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "contact/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Contact \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "contact/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Contact \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "contact/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Contact \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "contact/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Contact \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "contact/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Contact \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/professionals/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Professionals \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/professionals/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Professionals \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/professionals/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Professionals \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/professionals/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Professionals \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/professionals/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Professionals \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/professionals/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Professionals \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/professionals/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Professionals \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/professionals/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Professionals \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/agencies/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Agencies \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/agencies/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Agencies \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/agencies/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Agencies \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/agencies/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Agencies \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/agencies/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Agencies \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/network/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Network \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/agencies/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Agencies \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/agencies/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Agencies \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/agencies/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Agencies \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/network/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Network \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/network/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Network \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/network/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Network \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/network/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Network \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/network/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Network \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/network/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Network \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "relationships/network/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Network \u2014 Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/slate-terminal/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Slate Terminal | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/slate-terminal/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Slate Terminal | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/slate-terminal/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Slate Terminal | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/slate-terminal/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Slate Terminal | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/slate-terminal/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Slate Terminal | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/slate-terminal/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Slate Terminal | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/standards/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Standards | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/slate-terminal/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Slate Terminal | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/slate-terminal/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Slate Terminal | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/standards/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Standards | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/standards/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Standards | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/standards/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Standards | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/standards/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Standards | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/standards/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Standards | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/standards/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Standards | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/standards/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Standards | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/slate-for-businesses/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Slate One | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "technology/slate-for-businesses/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Slate One | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "technology/slate-for-businesses/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Slate One | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "technology/slate-for-businesses/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Slate One | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "technology/slate-for-businesses/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Slate One | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "technology/slate-for-businesses/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Slate One | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "technology/slate-for-businesses/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Slate One | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "technology/space/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Space | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/slate-for-businesses/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Slate One | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "technology/space/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Space | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/space/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Space | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/space/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Space | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/space/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Space | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/space/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Space | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/space/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Space | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "technology/space/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Space | Markets Eye",
+        "tone": "dark"
+      },
+      {
+        "path": "firm/about/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "About | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "firm/about/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "About | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "firm/about/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "About | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "firm/about/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "About | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "firm/about/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "About | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "firm/about/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "About | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "firm/about/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "About | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "firm/about/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "About | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "firm/careers/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Careers | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "firm/careers/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Careers | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "firm/careers/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Careers | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "firm/careers/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Careers | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "firm/careers/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Careers | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "firm/careers/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Careers | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "firm/careers/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Careers | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "firm/careers/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Careers | Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "publications/observatory/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Observatory | Markets Eye",
+        "tone": null
+      },
+      {
+        "path": "publications/observatory/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Observatory | Markets Eye",
+        "tone": null
+      },
+      {
+        "path": "publications/observatory/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Observatory | Markets Eye",
+        "tone": null
+      },
+      {
+        "path": "publications/observatory/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Observatory | Markets Eye",
+        "tone": null
+      },
+      {
+        "path": "publications/observatory/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Observatory | Markets Eye",
+        "tone": null
+      },
+      {
+        "path": "publications/observatory/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Observatory | Markets Eye",
+        "tone": null
+      },
+      {
+        "path": "publications/observatory/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Observatory | Markets Eye",
+        "tone": null
+      },
+      {
+        "path": "publications/observatory/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Observatory | Markets Eye",
+        "tone": null
+      },
+      {
+        "path": "services/institutions/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Institutions \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/institutions/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Institutions \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/institutions/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Institutions \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/institutions/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Institutions \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/institutions/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Institutions \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/institutions/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Institutions \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/institutions/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Institutions \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Commercial \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/institutions/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Institutions \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Commercial \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Commercial \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Commercial \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Commercial \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Commercial \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/portfolios/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Portfolios \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/portfolios/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Portfolios \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Commercial \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Commercial \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/portfolios/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Portfolios \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/portfolios/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Portfolios \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/portfolios/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Portfolios \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/portfolios/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Portfolios \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/portfolios/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Portfolios \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/portfolios/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Portfolios \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/profitability/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Profitability \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/profitability/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Profitability \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/profitability/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Profitability \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/profitability/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Profitability \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/profitability/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Profitability \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/profitability/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Profitability \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/profitability/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Profitability \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/profitability/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Profitability \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/growth/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Growth \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/growth/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Growth \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/growth/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Growth \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/growth/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Growth \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/growth/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Growth \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/growth/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Growth \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/expansion/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Expansion \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/growth/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Growth \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/expansion/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Expansion \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/growth/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Growth \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/expansion/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Expansion \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/expansion/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Expansion \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/expansion/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Expansion \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/expansion/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Expansion \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/expansion/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Expansion \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/operations/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Operations \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/expansion/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Expansion \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/operations/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Operations \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/operations/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Operations \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/operations/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Operations \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/operations/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Operations \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/operations/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Operations \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/operations/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Operations \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "services/commercial/operations/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Operations \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/summit/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Summit \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/summit/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Summit \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/summit/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Summit \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/summit/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Summit \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/summit/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Summit \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/summit/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Summit \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/summit/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Summit \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/flyout/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Flyout \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/summit/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Summit \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/flyout/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Flyout \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/flyout/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Flyout \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/flyout/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Flyout \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/flyout/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Flyout \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/flyout/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Flyout \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/private-advisory/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Private Advisory \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/flyout/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Flyout \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/flyout/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Flyout \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/private-advisory/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Private Advisory \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/private-advisory/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Private Advisory \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/private-advisory/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Private Advisory \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/private-advisory/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Private Advisory \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/private-advisory/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Private Advisory \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/private-advisory/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Private Advisory \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/private-advisory/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Private Advisory \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/extended-advisory/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Extended Advisory \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/extended-advisory/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Extended Advisory \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/extended-advisory/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Extended Advisory \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/extended-advisory/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Extended Advisory \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/extended-advisory/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Extended Advisory \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/extended-advisory/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Extended Advisory \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/extended-advisory/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Extended Advisory \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/extended-advisory/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Extended Advisory \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/audit/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Audit \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/audit/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Audit \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/audit/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Audit \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/audit/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Audit \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/audit/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Audit \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/audit/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Audit \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/audit/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Audit \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/executive-session/index.html",
+        "width": 320,
+        "overflow": 0,
+        "title": "Executive Session \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/audit/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Audit \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/executive-session/index.html",
+        "width": 390,
+        "overflow": 0,
+        "title": "Executive Session \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/executive-session/index.html",
+        "width": 768,
+        "overflow": 0,
+        "title": "Executive Session \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/executive-session/index.html",
+        "width": 1120,
+        "overflow": 0,
+        "title": "Executive Session \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/executive-session/index.html",
+        "width": 1119,
+        "overflow": 0,
+        "title": "Executive Session \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/executive-session/index.html",
+        "width": 1024,
+        "overflow": 0,
+        "title": "Executive Session \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/executive-session/index.html",
+        "width": 1440,
+        "overflow": 0,
+        "title": "Executive Session \u2014 Markets Eye",
+        "tone": "light"
+      },
+      {
+        "path": "engagements/executive-session/index.html",
+        "width": 1734,
+        "overflow": 0,
+        "title": "Executive Session \u2014 Markets Eye",
+        "tone": "light"
+      }
+    ],
+    "issues": []
+  },
+  "header_regression": {
+    "reference": {
+      ".me-brand": [
+        "18px",
+        "24.3px",
+        "normal",
+        "400"
+      ],
+      ".me-trigger": [
+        "14px",
+        "17.5px",
+        "-0.308px",
+        "400"
+      ],
+      ".me-kicker": [
+        "12px",
+        "15px",
+        "-0.12px",
+        "500"
+      ],
+      ".me-description": [
+        "16px",
+        "19.68px",
+        "-0.336px",
+        "400"
+      ],
+      ".me-link": [
+        "20px",
+        "24.4px",
+        "-0.7px",
+        "400"
+      ]
+    },
+    "metrics": [
+      {
+        "path": "index.html",
+        "matches": true
+      },
+      {
+        "path": "contact/index.html",
+        "matches": true
+      },
+      {
+        "path": "relationships/professionals/index.html",
+        "matches": true
+      },
+      {
+        "path": "relationships/agencies/index.html",
+        "matches": true
+      },
+      {
+        "path": "relationships/network/index.html",
+        "matches": true
+      },
+      {
+        "path": "technology/slate-terminal/index.html",
+        "matches": true
+      },
+      {
+        "path": "technology/standards/index.html",
+        "matches": true
+      },
+      {
+        "path": "technology/slate-for-businesses/index.html",
+        "matches": true
+      },
+      {
+        "path": "technology/space/index.html",
+        "matches": true
+      },
+      {
+        "path": "firm/about/index.html",
+        "matches": true
+      },
+      {
+        "path": "firm/careers/index.html",
+        "matches": true
+      },
+      {
+        "path": "services/institutions/index.html",
+        "matches": true
+      },
+      {
+        "path": "services/commercial/index.html",
+        "matches": true
+      },
+      {
+        "path": "services/portfolios/index.html",
+        "matches": true
+      },
+      {
+        "path": "services/commercial/profitability/index.html",
+        "matches": true
+      },
+      {
+        "path": "services/commercial/growth/index.html",
+        "matches": true
+      },
+      {
+        "path": "services/commercial/expansion/index.html",
+        "matches": true
+      },
+      {
+        "path": "services/commercial/operations/index.html",
+        "matches": true
+      },
+      {
+        "path": "engagements/summit/index.html",
+        "matches": true
+      },
+      {
+        "path": "engagements/flyout/index.html",
+        "matches": true
+      },
+      {
+        "path": "engagements/private-advisory/index.html",
+        "matches": true
+      },
+      {
+        "path": "engagements/extended-advisory/index.html",
+        "matches": true
+      },
+      {
+        "path": "engagements/audit/index.html",
+        "matches": true
+      },
+      {
+        "path": "engagements/executive-session/index.html",
+        "matches": true
+      }
+    ],
+    "section_checks": [
+      {
+        "path": "index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "contact/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "path": "relationships/professionals/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "relationships/professionals/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "relationships/professionals/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "relationships/professionals/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "relationships/professionals/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "relationships/professionals/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "relationships/professionals/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "relationships/agencies/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "relationships/agencies/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "relationships/agencies/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "relationships/agencies/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "relationships/agencies/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "relationships/agencies/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "relationships/agencies/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "relationships/network/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "relationships/network/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "relationships/network/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "relationships/network/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "relationships/network/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "relationships/network/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "technology/slate-terminal/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "technology/standards/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "technology/standards/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "technology/standards/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "technology/standards/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "technology/standards/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "technology/standards/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "technology/slate-for-businesses/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "technology/space/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "technology/space/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "firm/about/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "firm/about/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "firm/about/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "firm/about/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "firm/careers/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "firm/careers/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "firm/careers/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "firm/careers/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "firm/careers/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "firm/careers/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/institutions/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/institutions/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "services/institutions/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/institutions/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/institutions/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "services/institutions/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/institutions/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/institutions/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/institutions/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/institutions/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "services/commercial/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/portfolios/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/portfolios/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/portfolios/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "services/portfolios/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/portfolios/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/portfolios/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/portfolios/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/portfolios/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/portfolios/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/profitability/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/profitability/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/profitability/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "services/commercial/profitability/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/profitability/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/profitability/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/profitability/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/profitability/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/growth/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/growth/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/growth/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "services/commercial/growth/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/growth/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/growth/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/growth/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/growth/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/expansion/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/expansion/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/expansion/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "services/commercial/expansion/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/expansion/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/expansion/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/expansion/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/expansion/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/operations/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/operations/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/operations/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "services/commercial/operations/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/operations/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/operations/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/operations/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "services/commercial/operations/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/summit/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/summit/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/summit/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "engagements/summit/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/summit/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/summit/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/summit/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/flyout/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/flyout/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/flyout/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "engagements/flyout/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "engagements/flyout/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/flyout/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/flyout/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/flyout/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/private-advisory/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/private-advisory/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/private-advisory/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "engagements/private-advisory/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/private-advisory/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "engagements/private-advisory/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/private-advisory/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/private-advisory/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/private-advisory/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/extended-advisory/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/extended-advisory/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/extended-advisory/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/extended-advisory/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "engagements/extended-advisory/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/extended-advisory/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/extended-advisory/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/extended-advisory/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/extended-advisory/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/audit/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/audit/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/audit/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/audit/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/audit/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "engagements/audit/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/audit/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/audit/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/audit/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/executive-session/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/executive-session/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/executive-session/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "engagements/executive-session/index.html",
+        "tone": "dark",
+        "open": false,
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "bg": "rgb(0, 0, 0)"
+      },
+      {
+        "path": "engagements/executive-session/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/executive-session/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/executive-session/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      },
+      {
+        "path": "engagements/executive-session/index.html",
+        "tone": "light",
+        "open": false,
+        "colors": [
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)",
+          "rgb(16, 16, 16)"
+        ],
+        "bg": "rgb(255, 255, 255)"
+      }
+    ],
+    "state_sequence": [
+      {
+        "open": true,
+        "bg": "rgba(245, 245, 245, 0.95)",
+        "color": "rgb(16, 16, 16)",
+        "within": true,
+        "scrollable": false
+      },
+      {
+        "closing": true,
+        "bg": "rgba(245, 245, 245, 0.95)",
+        "color": "rgb(16, 16, 16)"
+      },
+      {
+        "closed": true,
+        "bg": "rgb(0, 0, 0)",
+        "color": "rgb(255, 255, 255)"
+      }
+    ],
+    "mobile": {
+      "open": true,
+      "size": "16px",
+      "overflow": 0
+    },
+    "issues": []
+  },
+  "switch_interruptions": [
+    {
+      "path": "engagements/audit/index.html",
+      "selected": [
+        "false",
+        "false",
+        "false",
+        "false",
+        "true"
+      ],
+      "visible": 1,
+      "overlays": 0,
+      "clip": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "path": "engagements/executive-session/index.html",
+      "selected": [
+        "false",
+        "false",
+        "false",
+        "true"
+      ],
+      "visible": 1,
+      "overlays": 0,
+      "clip": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "path": "engagements/executive-session/index.html",
+      "selected": [
+        "false",
+        "false",
+        "true"
+      ],
+      "visible": 1,
+      "overlays": 0,
+      "clip": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "path": "services/portfolios/index.html",
+      "selected": [
+        "false",
+        "false",
+        "true"
+      ],
+      "visible": 1,
+      "overlays": 0,
+      "clip": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "path": "technology/slate-for-businesses/index.html",
+      "selected": [
+        "false",
+        "false",
+        "false",
+        "false",
+        "true"
+      ],
+      "visible": 1,
+      "overlays": 0,
+      "clip": [
+        "none",
+        "none"
+      ]
+    }
+  ],
+  "headline_pixel_comparison": [
+    {
+      "route": "engagements/audit/index.html",
+      "selector": "main h1",
+      "states": [
+        {
+          "clip": "none",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "clip": "none",
+          "opacity": "1",
+          "transform": "none"
+        }
+      ],
+      "normalized_pixel_difference": 0.0,
+      "size": [
+        [
+          1380,
+          94
+        ],
+        [
+          1380,
+          94
+        ]
+      ]
+    },
+    {
+      "route": "services/commercial/index.html",
+      "selector": "main h1",
+      "states": [
+        {
+          "clip": "none",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "clip": "none",
+          "opacity": "1",
+          "transform": "none"
+        }
+      ],
+      "normalized_pixel_difference": 0.0,
+      "size": [
+        [
+          710,
+          240
+        ],
+        [
+          710,
+          240
+        ]
+      ]
+    },
+    {
+      "route": "relationships/network/index.html",
+      "selector": "main h1",
+      "states": [
+        {
+          "clip": "none",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "clip": "none",
+          "opacity": "1",
+          "transform": "none"
+        }
+      ],
+      "normalized_pixel_difference": 0.0,
+      "size": [
+        [
+          1288,
+          128
+        ],
+        [
+          1288,
+          128
+        ]
+      ]
+    },
+    {
+      "route": "technology/slate-terminal/index.html",
+      "selector": "main h1",
+      "states": [
+        {
+          "clip": "none",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "clip": "none",
+          "opacity": "1",
+          "transform": "none"
+        }
+      ],
+      "normalized_pixel_difference": 0.0,
+      "size": [
+        [
+          1100,
+          138
+        ],
+        [
+          1100,
+          138
+        ]
+      ]
+    },
+    {
+      "route": "firm/about/index.html",
+      "selector": "main h1",
+      "states": [
+        {
+          "clip": "none",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "clip": "none",
+          "opacity": "1",
+          "transform": "none"
+        }
+      ],
+      "normalized_pixel_difference": 0.0,
+      "size": [
+        [
+          1251,
+          127
+        ],
+        [
+          1251,
+          127
+        ]
+      ]
+    },
+    {
+      "route": "technology/standards/index.html",
+      "selector": "main h1",
+      "states": [
+        {
+          "clip": "none",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "clip": "none",
+          "opacity": "1",
+          "transform": "none"
+        }
+      ],
+      "normalized_pixel_difference": 0.0,
+      "size": [
+        [
+          1292,
+          142
+        ],
+        [
+          1292,
+          142
+        ]
+      ]
+    }
+  ]
+}

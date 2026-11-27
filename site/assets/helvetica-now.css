@@ -1,0 +1,8 @@
+/* Supplied, licensed webfont assets expected from site owner in assets/fonts/.
+   Font files are intentionally NOT redistributed in this release package. */
+@font-face{font-family:"Helvetica Now Display";src:url("fonts/HelveticaNowDisplay-Regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Helvetica Now Display";src:url("fonts/HelveticaNowDisplay-Medium.woff2") format("woff2");font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:"Helvetica Now Display";src:url("fonts/HelveticaNowDisplay-Bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:"Sohne Mono";src:url("fonts/SohneMono-Light.otf") format("opentype");font-style:normal;font-weight:300;font-display:swap}
+@font-face{font-family:"Sohne Mono";src:url("fonts/SohneMono-Regular.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Sohne Mono";src:url("fonts/SohneMono-Medium.otf") format("opentype");font-style:normal;font-weight:500;font-display:swap}

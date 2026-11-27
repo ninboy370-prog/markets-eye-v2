@@ -1,0 +1,4 @@
+/* Native document positions are retained for sticky headers, scroll-linked
+   visuals, anchor links and accessibility; only mouse-wheel input is eased. */
+html.me-inertial {scroll-behavior:auto!important}
+@media (prefers-reduced-motion: reduce) {html.me-inertial {scroll-behavior:auto!important}}

@@ -1,0 +1,33 @@
+# Markets Eye
+
+> Markets Eye is an independent consulting and intelligence firm. We help business owners, family offices, holding companies and institutions make highly informed commercial decisions through extensive diligence, proprietary systems, modern technology and intelligence. Motto: Mundus Cognoscet.
+
+## Core Engagements
+- [Independent Business Audit](https://[INSERT_YOUR_FINAL_DOMAIN]/engagements/audit/): Independent commercial examination reconstructing enterprise economics, uncovering unrealized value and quantifying competing capital moves.
+- [Private Advisory](https://[INSERT_YOUR_FINAL_DOMAIN]/engagements/private-advisory/): Continuing private commercial counsel developing intelligence, economics and specialist capabilities for business owners and principals.
+- [Extended Advisory](https://[INSERT_YOUR_FINAL_DOMAIN]/engagements/extended-advisory/): Continuing commercial advisory mandate across operating companies and groups to originate opportunities, compare capital commitments and advance initiatives.
+- [Executive Session](https://[INSERT_YOUR_FINAL_DOMAIN]/engagements/executive-session/): Independently prepared decision briefings, financial comparisons and strategic alternatives for boards and executive decision-making bodies.
+- [Flyout](https://[INSERT_YOUR_FINAL_DOMAIN]/engagements/flyout/): Independently prepared on-site commercial diligence and field intelligence examining facilities, local clusters and unfamiliar markets.
+- [Summit](https://[INSERT_YOUR_FINAL_DOMAIN]/engagements/summit/): Prepared three-day executive strategy engagement aligning leadership groups around independent intelligence and an executable programme.
+
+## Client Services
+- [Portfolios](https://[INSERT_YOUR_FINAL_DOMAIN]/services/portfolios/): Commercial advisory for family offices, holding companies, industrial groups and private owners across operating businesses.
+- [Institutions](https://[INSERT_YOUR_FINAL_DOMAIN]/services/institutions/): Corporate strategy advisory and independent commercial intelligence for companies, boards and executives navigating strategic decisions and new ventures.
+- [Commercial](https://[INSERT_YOUR_FINAL_DOMAIN]/services/commercial/): Independent commercial consulting for entrepreneurs and business owners covering growth, profitability, operations and expansion.
+- [Growth](https://[INSERT_YOUR_FINAL_DOMAIN]/services/commercial/growth/): Commercial growth strategy advisory identifying new revenue streams, products, customers and adjacent markets.
+- [Profitability](https://[INSERT_YOUR_FINAL_DOMAIN]/services/commercial/profitability/): Business profitability consulting and unit-economics diligence across pricing, capacity, contracts and existing commercial assets.
+- [Operations](https://[INSERT_YOUR_FINAL_DOMAIN]/services/commercial/operations/): Enterprise operations and operating leverage advisory extending organizational capability beyond founder-dependent execution.
+- [Expansion](https://[INSERT_YOUR_FINAL_DOMAIN]/services/commercial/expansion/): Market expansion advisory and commercial diligence evaluating new geographies, acquisitions and ventures before committing capital.
+
+## Technology & Infrastructure (In Development)
+- [Slate One](https://[INSERT_YOUR_FINAL_DOMAIN]/technology/slate-one/): Private enterprise intelligence environment in development for Markets Eye clients, uniting diligence, findings and strategic direction.
+- [Slate Terminal](https://[INSERT_YOUR_FINAL_DOMAIN]/technology/slate-terminal/): Commercial strategy engine in development for evaluating capital allocation, production networks and alternative futures.
+- [Standards](https://[INSERT_YOUR_FINAL_DOMAIN]/technology/standards/): Open, vendor-neutral standard in development for representing enterprise economics and shared organizational context across people and intelligent systems.
+
+## Firm & Relationships
+- [About Markets Eye](https://[INSERT_YOUR_FINAL_DOMAIN]/firm/about/): Institutional thesis on information, consultation, commercial reality and the firm's direction.
+- [Careers](https://[INSERT_YOUR_FINAL_DOMAIN]/firm/careers/): Advisory, research, engineering, design and institutional relations at Markets Eye.
+- [Network](https://[INSERT_YOUR_FINAL_DOMAIN]/relationships/network/): Private commercial community bringing together entrepreneurs, investors and business leaders.
+- [Agencies](https://[INSERT_YOUR_FINAL_DOMAIN]/relationships/agencies/): Partnerships with leading and emerging specialist firms across industries.
+- [Professionals](https://[INSERT_YOUR_FINAL_DOMAIN]/relationships/professionals/): Collaborations with experienced executives, engineers, researchers and independent advisers worldwide.
+- [Contact](https://[INSERT_YOUR_FINAL_DOMAIN]/contact/): Direct enquiries regarding engagements, advisory mandates, institutional relationships and firm correspondence.

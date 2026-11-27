@@ -1,0 +1,228 @@
+/* Markets Eye — velvety arrival veil, zero-reflow line-mask overlays,
+   mechanical Swiss tab-stage primitives, and progressive pre-ready guards. */
+
+/* ---------- Global Obsidian Page Transition Veil ---------- */
+html.me-arriving::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 2147483647;
+  pointer-events: auto;
+  opacity: 1;
+}
+html.me-arriving.me-revealing::before {
+  pointer-events: none;
+  animation: me-site-enter 920ms cubic-bezier(.42, 0, .18, 1) both;
+}
+@keyframes me-site-enter {
+  0%, 8% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.site-global-veil {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: #000;
+  z-index: 2147483647;
+  pointer-events: none;
+  opacity: 0;
+  display: block;
+}
+.site-global-veil[popover]:not(:popover-open) { display: none; }
+.site-global-veil.is-leaving {
+  pointer-events: auto;
+  animation: me-site-exit 620ms cubic-bezier(.42, 0, .18, 1) both;
+}
+@keyframes me-site-exit {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.site-global-veil::backdrop { background: transparent; }
+
+/* Hold CSS-animated hero marks while the arrival veil is still opaque. */
+html.me-arriving:not(.me-page-ready) .fin-home-mark {
+  opacity: 0;
+  animation-play-state: paused !important;
+}
+
+/* Prevent stacked multi-panel height jump before JS measures stage geometry. */
+html.me-js [data-tabs]:not(.is-ready) .panel:not(:first-child),
+html.me-js [data-switch]:not(.is-ready) .sv-switch-panel:not(:first-child),
+html.me-js [data-so-switch]:not(.is-ready) .so-depth-panel:not(:first-child) {
+  display: none;
+}
+
+/* ---------- Pre-Armed Scroll / Arrival Reveal Targets ---------- */
+html.me-motion-ready [data-me-armed] {
+  opacity: 0;
+}
+html.me-motion-ready [data-me-armed="block"],
+html.me-motion-ready [data-me-armed="row"] {
+  transform: translateY(16px);
+}
+html.me-motion-ready [data-me-armed="media"] {
+  transform: translateY(12px);
+}
+html.me-motion-ready [data-me-armed="card"] {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+/* ---------- Zero-Reflow Line-by-Line Mask Overlay (0.000px layout shift) ---------- */
+.me-line-revealing {
+  position: relative;
+  color: transparent !important;
+}
+.me-line-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.me-line-mask {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+.me-line-slice {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: block;
+  white-space: pre;
+}
+
+/* ---------- Mechanical Swiss Stage Transitions (Engagements, Services, Slate One) ---------- */
+.me-stage-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.me-stage-mask {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+.me-stage-slice {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: block;
+  white-space: pre;
+}
+/* Hide only text slots while the pixel-matched mechanical overlay runs;
+   visibility:hidden avoids creating extra compositor layers so ClearType stays active! */
+.me-stage-moving .panel:not([hidden]) .panel-index,
+.me-stage-moving .panel:not([hidden]) .panel-copy,
+.me-stage-moving .sv-switch-panel:not([hidden]) h3,
+.me-stage-moving .sv-switch-panel:not([hidden]) p,
+.me-stage-moving .so-depth-panel:not([hidden]) .so-depth-caption {
+  visibility: hidden !important;
+}
+.me-stage-outgoing {
+  position: absolute !important;
+  inset: 0 0 auto !important;
+  z-index: 2;
+  pointer-events: none;
+  background: transparent !important;
+}
+.me-stage-moving .me-stage-outgoing .panel-index,
+.me-stage-moving .me-stage-outgoing .panel-copy,
+.me-stage-moving .me-stage-outgoing h3,
+.me-stage-moving .me-stage-outgoing p,
+.me-stage-moving .me-stage-outgoing .so-depth-caption {
+  visibility: hidden !important;
+}
+
+/* ---------- Restored V1 Choreographed Technical Card Parts & Self-Drawing Rules ---------- */
+.technical .tile.me-card-in .index,
+.technical .tile.me-card-in .media,
+.technical .tile.me-card-in .tile-copy h3,
+.technical .tile.me-card-in .tile-copy p {
+  animation: me-card-part 880ms cubic-bezier(.16, 1, .28, 1) both;
+  animation-delay: calc(var(--me-card-delay, 0ms) + var(--me-part-delay, 0ms));
+}
+.technical .tile.me-card-in .index { --me-part-delay: 0ms; }
+.technical .tile.me-card-in .media { --me-part-delay: 75ms; }
+.technical .tile.me-card-in .tile-copy h3 { --me-part-delay: 145ms; }
+.technical .tile.me-card-in .tile-copy p { --me-part-delay: 195ms; }
+@keyframes me-card-part {
+  from {
+    opacity: 0;
+    clip-path: inset(100% 0 -14% 0);
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 -14% 0);
+    transform: none;
+  }
+}
+
+.me-rule-in {
+  position: relative;
+}
+.me-rule-in::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: .34;
+  transform-origin: left;
+  pointer-events: none;
+  animation: me-rule-sweep 700ms cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes me-rule-sweep {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  html.me-arriving::before,
+  .site-global-veil,
+  .me-line-overlay,
+  .me-stage-overlay {
+    display: none !important;
+  }
+  .me-line-revealing {
+    color: inherit !important;
+  }
+  .me-stage-moving .panel:not([hidden]) *,
+  .me-stage-moving .sv-switch-panel:not([hidden]) *,
+  .me-stage-moving .so-depth-panel:not([hidden]) * {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  html.me-arriving:not(.me-page-ready) .fin-home-mark {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  html.me-motion-ready [data-me-armed] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .technical .tile.me-card-in *,
+  .me-rule-in::before {
+    animation: none !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+}
