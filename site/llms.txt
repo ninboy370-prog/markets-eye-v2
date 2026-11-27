@@ -3,7 +3,7 @@
 > Markets Eye is an independent consulting and intelligence firm. We help business owners, family offices, holding companies and institutions make highly informed commercial decisions through extensive diligence, proprietary systems, modern technology and intelligence. Motto: Mundus Cognoscet.
 
 ## Core Engagements
-- [Audit](https://[INSERT_YOUR_FINAL_DOMAIN]/engagements/audit/): The Audit is Markets Eye’s independent examination of an enterprise — reconstructing economics, uncovering unrealized value and quantifying competing capital moves.
+- [Audit](https://[INSERT_YOUR_FINAL_DOMAIN]/engagements/audit/): Audit is Markets Eye’s independent examination of an enterprise — reconstructing economics, uncovering unrealized value and quantifying competing capital moves.
 - [Private Advisory](https://[INSERT_YOUR_FINAL_DOMAIN]/engagements/private-advisory/): Continuing private commercial counsel developing intelligence, economics and specialist capabilities for business owners and principals.
 - [Extended Advisory](https://[INSERT_YOUR_FINAL_DOMAIN]/engagements/extended-advisory/): Continuing commercial advisory mandate across operating companies and groups to originate opportunities, compare capital commitments and advance initiatives.
 - [Executive Session](https://[INSERT_YOUR_FINAL_DOMAIN]/engagements/executive-session/): Independently prepared decision briefings, financial comparisons and strategic alternatives for boards and executive decision-making bodies.
