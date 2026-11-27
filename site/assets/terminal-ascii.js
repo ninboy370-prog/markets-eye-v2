@@ -109,13 +109,13 @@
   ];
   const ATLAS_ROWS = TONE_ROWS.length; // 10
 
-  // Per-sculpture choreography profiles (slow, deeply eased breathing black -> appear -> hold -> dissolve -> black)
+  // Per-sculpture choreography profiles (slow velvet sweeps with minimal dark breath between cycles)
   const CHOREO = {
     knight: {
       mode: 'linear',
       angle: -0.58,          // -33 deg diagonal blade sweep
       reverse: false,
-      cycleMs: 18500,
+      cycleMs: 16200,
       phaseOffsetMs: 0,
       glowNear: 0.24,        // subtle yet razor-intense tight inner halation
       glowWide: 0.075
@@ -124,7 +124,7 @@
       mode: 'linear',
       angle: -0.96,          // soaring bottom-left -> top-right celestial ascent
       reverse: true,
-      cycleMs: 19800,
+      cycleMs: 16800,
       phaseOffsetMs: 2400,
       glowNear: 0.25,
       glowWide: 0.08
@@ -135,7 +135,7 @@
       cy: 0.49,
       aspectX: 0.56,         // elliptical iris wavefront; alternates with horizontal lash-to-lash scan
       altLinearEvery: 2,
-      cycleMs: 17800,
+      cycleMs: 15600,
       phaseOffsetMs: 1400,
       glowNear: 0.24,
       glowWide: 0.075
@@ -144,7 +144,7 @@
       mode: 'linear',
       angle: 0.48,           // kinetic surge sweeping upward-left along rampant strike pose
       reverse: true,
-      cycleMs: 18200,
+      cycleMs: 16000,
       phaseOffsetMs: 3200,
       glowNear: 0.24,
       glowWide: 0.075
@@ -163,20 +163,32 @@
     return v < 0 ? 0 : (v > 1 ? 1 : v);
   }
 
-  // C-infinity double-eased breathing curve: zero velocity, zero acceleration & zero jerk at both ends!
-  function easeVelvet(t) {
-    const c = 0.5 - 0.5 * Math.cos(Math.PI * clamp01(t));
-    return c * c * (3 - 2 * c);
-  }
-
   function smoothstep(t) {
     const x = clamp01(t);
     return x * x * (3 - 2 * x);
   }
 
-  function easeOutQuart(t) {
-    const u = 1 - clamp01(t);
-    return 1 - u * u * u * u;
+  // Asymmetric velvet breathing emergence: awakens gently without stalling in black,
+  // then melts into a deeply eased slow deceleration as the full sculpture settles.
+  function easeEmerge(t) {
+    const x = clamp01(t);
+    const s = 0.5 - 0.5 * Math.cos(Math.PI * x);
+    const out = 1 - Math.pow(1 - x, 2.35);
+    return 0.42 * s + 0.58 * out;
+  }
+
+  // Mirror velvet dissolution: silky slow breathing onset from full sculpture, gliding smoothly
+  // into pure black right at t = 1.0 with zero dead dark overhang.
+  function easeDissolve(t) {
+    return 1 - easeEmerge(1 - clamp01(t));
+  }
+
+  // Slow, deeply eased radial expansion for click/tap illumination pulses (~3.2s glide)
+  function easeClickPulse(t) {
+    const x = clamp01(t);
+    const s = 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, x * 1.15));
+    const out = 1 - Math.pow(1 - x, 2.2);
+    return 0.35 * Math.sin(x * Math.PI * 0.5) + 0.65 * (0.45 * s + 0.55 * out);
   }
 
   function createPlateInstance(host) {
@@ -205,7 +217,7 @@
     // Flat TypedArrays for zero-GC, L1-cache-friendly per-frame cell loop
     let currentPlate = null;
     let cols = 1, rows = 1, count = 0;
-    let cellC, cellR, cellX, cellY, cellSweep, cellNx, cellCurve, cellLum, cellBaseCol, cellTier, cellDigitFlag, cellSeed;
+    let cellC, cellR, cellX, cellY, cellSweep, cellNx, cellLum, cellBaseCol, cellTier, cellDigitFlag, cellSeed;
 
     function loadPlateData(plate) {
       if (plate === currentPlate) return;
@@ -228,7 +240,6 @@
       cellY = new Int16Array(n);
       cellSweep = new Float32Array(n);
       cellNx = new Float32Array(n);
-      cellCurve = new Float32Array(n);
       cellLum = new Float32Array(n);
       cellBaseCol = new Uint8Array(n);
       cellTier = new Uint8Array(n);
@@ -237,6 +248,9 @@
 
       const cosA = Math.cos(cfg.angle || 0);
       const sinA = Math.sin(cfg.angle || 0);
+
+      let minS = Infinity, maxS = -Infinity;
+      let minN = Infinity, maxN = -Infinity;
 
       let idx = 0;
       for (let r = 0; r < rows; r++) {
@@ -261,15 +275,21 @@
             sc = cfg.reverse ? (1 - norm) : norm;
           }
 
+          const curve = Math.sin(nx * 3.6 + ny * 2.8) * 0.055 + Math.cos(nx * 2.1 - ny * 4.2) * 0.032 + (rnd - 0.5) * 0.075;
+          const sVal = sc + curve;
+          const nVal = nx + curve;
+          if (sVal < minS) minS = sVal;
+          if (sVal > maxS) maxS = sVal;
+          if (nVal < minN) minN = nVal;
+          if (nVal > maxN) maxN = nVal;
+
           const baseCol = CHAR_TO_COL[ch] !== undefined ? CHAR_TO_COL[ch] : 16;
           const tier = baseCol >= 29 ? 3 : (baseCol >= 22 ? 2 : (baseCol >= 16 ? 1 : 0));
 
           cellC[idx] = c;
           cellR[idx] = r;
-          cellSweep[idx] = sc;
-          cellNx[idx] = nx;
-          // Gentle organic silk-like wavefront undulation + subtle micro-dust variance (never a stiff flat bar!)
-          cellCurve[idx] = Math.sin(nx * 3.6 + ny * 2.8) * 0.055 + Math.cos(nx * 2.1 - ny * 4.2) * 0.032 + (rnd - 0.5) * 0.075;
+          cellSweep[idx] = sVal;
+          cellNx[idx] = nVal;
           cellLum[idx] = q / 15;
           cellBaseCol[idx] = baseCol;
           cellTier[idx] = tier;
@@ -277,6 +297,15 @@
           cellSeed[idx] = rnd;
           idx++;
         }
+      }
+
+      // Normalize active curved sweep coordinates strictly onto [0..1] per sculpture so every
+      // plate awakens on frame 1 and finishes dissolving right at t = 1.0 with zero empty margin lag!
+      const spanS = Math.max(0.001, maxS - minS);
+      const spanN = Math.max(0.001, maxN - minN);
+      for (let i = 0; i < count; i++) {
+        cellSweep[i] = (cellSweep[i] - minS) / spanS;
+        cellNx[i] = (cellNx[i] - minN) / spanN;
       }
     }
 
@@ -424,7 +453,7 @@
         return;
       }
       if (!atlasReady) computeLayout();
-      if (!cycleStart) cycleStart = now;
+      if (!cycleStart) cycleStart = now - 1250;
 
       // Pure #000000 obsidian clear
       ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -439,31 +468,31 @@
       const u = (elapsed % cfg.cycleMs) / cfg.cycleMs;
       const useAltHoriz = Boolean(cfg.altLinearEvery && (cycleIdx % cfg.altLinearEvery === 1));
 
-      // Beat timings (17.8s - 19.8s full cycle):
-      //   0.00..0.42 : Deeply eased emergence sweep from black (~7.8s — micro dots -> small chars -> alternating digits -> sculpture)
-      //   0.42..0.58 : Calm full sculptural hold (~3.0s) with slow deliberate alternating digits
-      //   0.58..0.94 : Deeply eased dissolution sweep (~6.7s — full glyphs step down -> small chars -> micro dots -> pure black)
-      //   0.94..1.00 : Quiet obsidian exhale (~1.1s) with sparse faint micro-sparks before next slow rise
-      let mode = 0; // 0 = emerge, 1 = hold, 2 = dissolve, 3 = obsidian breath
-      let front = -0.35;
+      // Beat timings (~15.6s - 16.8s full cycle, normalized strictly to active glyph bounds [0..1]):
+      //   0.00..0.435: Velvet emergence from black (~6.9s — immediately awakens micro dots -> small chars -> digits -> sculpture)
+      //   0.435..0.585: Calm full sculptural hold (~2.4s) with slow deliberate alternating digits
+      //   0.585..0.976: Velvet dissolution (~6.3s — smooth breathing onset -> smaller chars -> micro dots -> pure black at t=1)
+      //   0.976..1.00 : Minimal obsidian breath (~0.38s) before the next slow rise immediately awakens
+      let mode = 0; // 0 = emerge, 1 = hold, 2 = dissolve, 3 = minimal obsidian breath
+      let front = 0.08;
       let sweepActivity = 0;
       let waveEnv = 0;
 
-      if (u < 0.42) {
+      if (u < 0.435) {
         mode = 0;
-        const t = u / 0.42;
-        front = -0.26 + easeVelvet(t) * 1.76;
+        const t = u / 0.435;
+        front = 0.08 + easeEmerge(t) * 1.37;
         waveEnv = Math.pow(Math.sin(t * Math.PI), 0.72);
         sweepActivity = waveEnv;
-      } else if (u < 0.58) {
+      } else if (u < 0.585) {
         mode = 1;
         // Subtle living breath during hold
-        const ht = (u - 0.42) / 0.16;
+        const ht = (u - 0.435) / 0.15;
         sweepActivity = 0.04 + 0.06 * Math.sin(ht * Math.PI);
-      } else if (u < 0.94) {
+      } else if (u < 0.976) {
         mode = 2;
-        const t = (u - 0.58) / 0.36;
-        front = -0.26 + easeVelvet(t) * 1.76;
+        const t = (u - 0.585) / 0.391;
+        front = -0.45 + easeDissolve(t) * 1.40;
         waveEnv = Math.pow(Math.sin(t * Math.PI), 0.72);
         sweepActivity = waveEnv * 0.74;
       } else {
@@ -484,15 +513,16 @@
       const ptrR = Math.max(70, Math.min(cssW, cssH) * 0.22) * dpr;
       const ptrR2 = ptrR * ptrR;
 
-      // Update active click shockwave pulses
+      // Update active click shockwave pulses (slow ~3.2s deeply eased breathing reveal wave!)
       for (let p = pulses.length - 1; p >= 0; p--) {
-        const pt = (now - pulses[p].start) / 1450;
+        const pt = (now - pulses[p].start) / 3200;
         if (pt >= 1) {
           pulses.splice(p, 1);
         } else {
-          pulses[p].rad = easeOutQuart(pt) * Math.hypot(bw, bh) * 0.85;
-          pulses[p].env = Math.pow(1 - pt, 1.45);
-          sweepActivity = Math.max(sweepActivity, pulses[p].env * 0.9);
+          pulses[p].rad = easeClickPulse(pt) * Math.hypot(bw, bh) * 0.90;
+          const bloomIn = smoothstep(Math.min(1, pt * 5.0));
+          pulses[p].env = Math.min(1, bloomIn * Math.pow(1 - pt, 1.05) * 1.25);
+          sweepActivity = Math.max(sweepActivity, pulses[p].env * 0.85);
         }
       }
       const pulseCount = pulses.length;
@@ -508,9 +538,8 @@
       const halfSpriteH = spriteH * 0.5;
 
       for (let i = 0; i < count; i++) {
-        const coord = useAltHoriz ? cellNx[i] : cellSweep[i];
+        const cCoord = useAltHoriz ? cellNx[i] : cellSweep[i];
         const seed = cellSeed[i];
-        const cCoord = coord + cellCurve[i];
 
         let vis = 0;
         let crest = 0;
@@ -566,7 +595,7 @@
           }
         }
 
-        // Click / tap radial shockwave pulses
+        // Click / tap radial shockwave pulses (silky feathered 3.2s emergence ring)
         if (pulseCount > 0) {
           const cx = cellX[i] + halfSpriteW;
           const cy = cellY[i] + halfSpriteH;
@@ -575,7 +604,8 @@
             const dist = Math.hypot(cx - pu.x, cy - pu.y);
             const band = Math.abs(dist - pu.rad);
             if (band < pu.bw) {
-              const w = (1 - band / pu.bw) * pu.env;
+              const f = smoothstep(1 - band / pu.bw);
+              const w = f * pu.env;
               if (w > vis) vis = w > 1 ? 1 : w;
               crest = Math.max(crest, w * 1.05);
             }
@@ -689,7 +719,7 @@
       const rect = host.getBoundingClientRect();
       const x = (e.clientX - rect.left) * dpr;
       const y = (e.clientY - rect.top) * dpr;
-      pulses.push({ x, y, rad: 0, env: 1, bw: Math.max(46, Math.min(bw, bh) * 0.14), start: performance.now() });
+      pulses.push({ x, y, rad: 0, env: 0, bw: Math.max(64, Math.min(bw, bh) * 0.21), start: performance.now() });
       if (pulses.length > 2) pulses.shift();
       if (!rafId && visible && !pageHidden) rafId = requestAnimationFrame(renderFrame);
     }, { passive: true });
@@ -707,12 +737,12 @@
       new IntersectionObserver((entries) => {
         const nextVis = entries[0] ? entries[0].isIntersecting : false;
         if (nextVis && !visible && !cycleStart) {
-          // Fresh scroll-in always launches cleanly at black -> appearance emergence!
-          cycleStart = performance.now();
+          // Fresh scroll-in launches mid-awakening so the silhouette is visibly sweeping in on frame 1!
+          cycleStart = performance.now() - 1250;
         }
         visible = nextVis;
         syncLoop();
-      }, { rootMargin: '40px 0px', threshold: 0.04 }).observe(host);
+      }, { rootMargin: '140px 0px', threshold: 0.01 }).observe(host);
     } else {
       visible = true;
       syncLoop();
