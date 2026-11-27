@@ -109,25 +109,25 @@
   ];
   const ATLAS_ROWS = TONE_ROWS.length; // 10
 
-  // Per-sculpture choreography profiles (repeated black -> appear -> hold -> dissolve -> black)
+  // Per-sculpture choreography profiles (slow, deeply eased breathing black -> appear -> hold -> dissolve -> black)
   const CHOREO = {
     knight: {
       mode: 'linear',
       angle: -0.58,          // -33 deg diagonal blade sweep
       reverse: false,
-      cycleMs: 7800,
+      cycleMs: 18500,
       phaseOffsetMs: 0,
       glowNear: 0.24,        // subtle yet razor-intense tight inner halation
-      glowWide: 0.08
+      glowWide: 0.075
     },
     angel: {
       mode: 'linear',
       angle: -0.96,          // soaring bottom-left -> top-right celestial ascent
       reverse: true,
-      cycleMs: 8400,
-      phaseOffsetMs: 1100,
+      cycleMs: 19800,
+      phaseOffsetMs: 2400,
       glowNear: 0.25,
-      glowWide: 0.085
+      glowWide: 0.08
     },
     eye: {
       mode: 'radial',
@@ -135,19 +135,19 @@
       cy: 0.49,
       aspectX: 0.56,         // elliptical iris wavefront; alternates with horizontal lash-to-lash scan
       altLinearEvery: 2,
-      cycleMs: 7600,
-      phaseOffsetMs: 600,
+      cycleMs: 17800,
+      phaseOffsetMs: 1400,
       glowNear: 0.24,
-      glowWide: 0.08
+      glowWide: 0.075
     },
     griffin: {
       mode: 'linear',
       angle: 0.48,           // kinetic surge sweeping upward-left along rampant strike pose
       reverse: true,
-      cycleMs: 7400,
-      phaseOffsetMs: 1500,
+      cycleMs: 18200,
+      phaseOffsetMs: 3200,
       glowNear: 0.24,
-      glowWide: 0.08
+      glowWide: 0.075
     }
   };
 
@@ -163,15 +163,15 @@
     return v < 0 ? 0 : (v > 1 ? 1 : v);
   }
 
-  function easeInOutCubic(t) {
-    const x = clamp01(t);
-    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  // C-infinity double-eased breathing curve: zero velocity, zero acceleration & zero jerk at both ends!
+  function easeVelvet(t) {
+    const c = 0.5 - 0.5 * Math.cos(Math.PI * clamp01(t));
+    return c * c * (3 - 2 * c);
   }
 
-  function easeOptical(t) {
+  function smoothstep(t) {
     const x = clamp01(t);
-    const s = x * x * (3 - 2 * x);
-    return s * 0.58 + (1 - Math.pow(1 - x, 2.2)) * 0.42;
+    return x * x * (3 - 2 * x);
   }
 
   function easeOutQuart(t) {
@@ -205,7 +205,7 @@
     // Flat TypedArrays for zero-GC, L1-cache-friendly per-frame cell loop
     let currentPlate = null;
     let cols = 1, rows = 1, count = 0;
-    let cellC, cellR, cellX, cellY, cellSweep, cellNx, cellLum, cellBaseCol, cellTier, cellDigitFlag, cellSeed;
+    let cellC, cellR, cellX, cellY, cellSweep, cellNx, cellCurve, cellLum, cellBaseCol, cellTier, cellDigitFlag, cellSeed;
 
     function loadPlateData(plate) {
       if (plate === currentPlate) return;
@@ -228,6 +228,7 @@
       cellY = new Int16Array(n);
       cellSweep = new Float32Array(n);
       cellNx = new Float32Array(n);
+      cellCurve = new Float32Array(n);
       cellLum = new Float32Array(n);
       cellBaseCol = new Uint8Array(n);
       cellTier = new Uint8Array(n);
@@ -267,6 +268,8 @@
           cellR[idx] = r;
           cellSweep[idx] = sc;
           cellNx[idx] = nx;
+          // Gentle organic silk-like wavefront undulation + subtle micro-dust variance (never a stiff flat bar!)
+          cellCurve[idx] = Math.sin(nx * 3.6 + ny * 2.8) * 0.055 + Math.cos(nx * 2.1 - ny * 4.2) * 0.032 + (rnd - 0.5) * 0.075;
           cellLum[idx] = q / 15;
           cellBaseCol[idx] = baseCol;
           cellTier[idx] = tier;
@@ -430,34 +433,39 @@
       ctx.fillStyle = '#000000';
       ctx.fillRect(0, 0, bw, bh);
 
-      // ── Continuous Repeated Black -> Emergence -> Hold -> Shrink/Dissolve -> Black Cycle ──
+      // ── Ultra-Slow, Deeply Eased Breathing Emergence -> Hold -> Shrink/Dissolve -> Breath Cycle ──
       const elapsed = now - cycleStart;
       const cycleIdx = Math.floor(elapsed / cfg.cycleMs);
       const u = (elapsed % cfg.cycleMs) / cfg.cycleMs;
       const useAltHoriz = Boolean(cfg.altLinearEvery && (cycleIdx % cfg.altLinearEvery === 1));
 
-      // Beat timings:
-      //   0.00..0.34 : Emergence sweep from pure black (tiny chars -> alternating digits -> razor sculpture)
-      //   0.34..0.58 : Crisp full sculpture hold with live alternating digits
-      //   0.58..0.90 : Dissolution sweep (full glyphs shrink -> small chars -> micro dots -> pure black)
-      //   0.90..1.00 : Brief obsidian breath with sparse micro-sparks before next appearance sweep
+      // Beat timings (17.8s - 19.8s full cycle):
+      //   0.00..0.42 : Deeply eased emergence sweep from black (~7.8s — micro dots -> small chars -> alternating digits -> sculpture)
+      //   0.42..0.58 : Calm full sculptural hold (~3.0s) with slow deliberate alternating digits
+      //   0.58..0.94 : Deeply eased dissolution sweep (~6.7s — full glyphs step down -> small chars -> micro dots -> pure black)
+      //   0.94..1.00 : Quiet obsidian exhale (~1.1s) with sparse faint micro-sparks before next slow rise
       let mode = 0; // 0 = emerge, 1 = hold, 2 = dissolve, 3 = obsidian breath
-      let front = -0.30;
+      let front = -0.35;
       let sweepActivity = 0;
+      let waveEnv = 0;
 
-      if (u < 0.34) {
+      if (u < 0.42) {
         mode = 0;
-        const t = u / 0.34;
-        front = -0.22 + easeInOutCubic(t) * 1.48;
-        sweepActivity = Math.sin(t * Math.PI);
+        const t = u / 0.42;
+        front = -0.26 + easeVelvet(t) * 1.76;
+        waveEnv = Math.pow(Math.sin(t * Math.PI), 0.72);
+        sweepActivity = waveEnv;
       } else if (u < 0.58) {
         mode = 1;
-        sweepActivity = 0.08;
-      } else if (u < 0.90) {
+        // Subtle living breath during hold
+        const ht = (u - 0.42) / 0.16;
+        sweepActivity = 0.04 + 0.06 * Math.sin(ht * Math.PI);
+      } else if (u < 0.94) {
         mode = 2;
-        const t = (u - 0.58) / 0.32;
-        front = -0.22 + easeOptical(t) * 1.48;
-        sweepActivity = Math.sin(t * Math.PI) * 0.72;
+        const t = (u - 0.58) / 0.36;
+        front = -0.26 + easeVelvet(t) * 1.76;
+        waveEnv = Math.pow(Math.sin(t * Math.PI), 0.72);
+        sweepActivity = waveEnv * 0.74;
       } else {
         mode = 3;
         sweepActivity = 0;
@@ -465,10 +473,10 @@
 
       // Smooth pointer state
       const targetE = pointerInside ? 1 : 0;
-      pointerEnergy += (targetE - pointerEnergy) * 0.12;
+      pointerEnergy += (targetE - pointerEnergy) * 0.09;
       if (pointerInside) {
-        px += (targetPx - px) * 0.24;
-        py += (targetPy - py) * 0.24;
+        px += (targetPx - px) * 0.18;
+        py += (targetPy - py) * 0.18;
       }
       const hasPointer = pointerEnergy > 0.02;
       const ptrX = px * dpr;
@@ -478,68 +486,69 @@
 
       // Update active click shockwave pulses
       for (let p = pulses.length - 1; p >= 0; p--) {
-        const pt = (now - pulses[p].start) / 1150;
+        const pt = (now - pulses[p].start) / 1450;
         if (pt >= 1) {
           pulses.splice(p, 1);
         } else {
           pulses[p].rad = easeOutQuart(pt) * Math.hypot(bw, bh) * 0.85;
-          pulses[p].env = Math.pow(1 - pt, 1.35);
+          pulses[p].env = Math.pow(1 - pt, 1.45);
           sweepActivity = Math.max(sweepActivity, pulses[p].env * 0.9);
         }
       }
       const pulseCount = pulses.length;
 
-      // Quantized clocks for crisp alternating digits
-      const slowClock = (now * 0.0046) | 0; // ~4.6Hz base digit tick (staggered per cell!)
-      const fastClock = (now * 0.0175) | 0; // ~17.5Hz rapid calculation right on wavefront crest
+      // Deliberate, unhurried quantized clocks for alternating digits
+      const slowClock = (now * 0.0024) | 0; // ~2.4Hz calm staggered digit alternation
+      const fastClock = (now * 0.0086) | 0; // ~8.6Hz crisp morphing right along the feathered sweep frontier
 
-      // Tight emergence/dissolution transition band widths
-      const emergeBand = 0.24;
-      const dissolveBand = 0.28;
+      // Wide, velvety feathered emergence/dissolution bands (zero flat linear wipe!)
+      const emergeBand = 0.44;
+      const dissolveBand = 0.48;
       const halfSpriteW = spriteW * 0.5;
       const halfSpriteH = spriteH * 0.5;
 
       for (let i = 0; i < count; i++) {
         const coord = useAltHoriz ? cellNx[i] : cellSweep[i];
         const seed = cellSeed[i];
-        // Slight organic per-cell jitter so the sweeping edge feels like particle dust, not a stiff ruler
-        const jitter = (seed - 0.5) * 0.065;
+        const cCoord = coord + cellCurve[i];
 
         let vis = 0;
         let crest = 0;
 
         if (mode === 0) {
-          // Black -> Appearance sweep: behind front is visible, ahead of front is pure black
-          const delta = front - (coord + jitter);
+          // Black -> Appearance velvet wave: smoothstep feathering from pure black -> micro -> small -> full
+          const delta = front - cCoord;
           if (delta > 0) {
             if (delta >= emergeBand) {
               vis = 1;
             } else {
-              vis = delta / emergeBand;
-              // Razor-intense narrow flash right along the emerging front
-              const edge = 1 - Math.abs(vis - 0.58) / 0.58;
-              if (edge > 0) crest = edge * edge * 1.05;
+              const lin = delta / emergeBand;
+              vis = smoothstep(lin);
+              // Smooth Gaussian crest riding gracefully inside the emerging wave (modulated by waveEnv!)
+              const cd = lin - 0.56;
+              crest = Math.exp(-cd * cd * 11.5) * (0.45 + 0.65 * waveEnv);
             }
           }
         } else if (mode === 1) {
           vis = 1;
         } else if (mode === 2) {
-          // Appearance -> Smaller Characters -> Black dissolution sweep
-          const delta = (coord + jitter) - front;
+          // Appearance -> Smaller Characters -> Black velvet dissolution wave
+          const delta = cCoord - front;
           if (delta > 0) {
             if (delta >= dissolveBand) {
               vis = 1;
             } else {
-              vis = delta / dissolveBand;
-              // Crisp focused silver edge glint right as characters shrink into micro-dots
-              const edge = 1 - Math.abs(vis - 0.42) / 0.42;
-              if (edge > 0) crest = edge * edge * 0.62;
+              const lin = delta / dissolveBand;
+              vis = smoothstep(lin);
+              // Restrained cold-silver shimmer along the shrinking edge
+              const cd = lin - 0.44;
+              crest = Math.exp(-cd * cd * 11.0) * (0.30 + 0.42 * waveEnv);
             }
           }
         } else {
-          // Brief obsidian breath: 96% pure black, ~4% faint micro-sparks hinting silhouette
+          // Brief obsidian breath: 96% pure black, ~4% gently breathing micro-sparks hinting silhouette
           if (seed > 0.945 && cellLum[i] > 0.52) {
-            const tw = 0.5 + 0.5 * Math.sin(now * 0.008 + seed * 53);
+            const tw = 0.5 + 0.5 * Math.sin(now * 0.0042 + seed * 53);
             vis = tw * 0.16;
           }
         }
