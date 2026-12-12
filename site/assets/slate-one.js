@@ -166,7 +166,7 @@
   if (window.MarketsEyeMotion) {
     const items = [];
     root.querySelectorAll('[data-so-lines], .so-hero-lead, .st-hero-lead, .st-deck').forEach(el => {
-      if (el.closest('[data-so-switch]')) return;
+      if (el.closest('[data-so-switch], .so-hero-copy')) return;
       items.push({ el, kind: 'text', duration: 920 });
     });
     root.querySelectorAll('.so-three article').forEach(el => {
@@ -174,6 +174,8 @@
     });
     root.querySelectorAll('.so-media, .st-media').forEach(el => {
       if (el.closest('[data-so-switch]')) return;
+      // The hero's own scene handles motion within its fixed, rounded window.
+      if (el.matches('[data-media-id="so-hero"]')) return;
       items.push({ el, kind: 'media' });
     });
     window.MarketsEyeMotion.observe(items);

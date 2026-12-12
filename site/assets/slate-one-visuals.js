@@ -10,6 +10,141 @@
   let reduced = Boolean(reducedMq && reducedMq.matches);
   reducedMq?.addEventListener?.('change', (e) => { reduced = e.matches; });
 
+  const glassLayers = {
+    regular: '.lt-card, .lt-hero-plate, .lt-macwin, .lt-corner-sheet, .lt-spotlight-sheet, .lt-cont-bar',
+    clear: '.lt-dock, .lt-spotlight-bar, .lt-cascade-pill'
+  };
+
+  // Trace the rounded rim of the surface. The center stays optically flat.
+  function glassDisplacement(width, height, radius, rim) {
+    const canvas = document.createElement('canvas');
+    const resolution = Math.min(1, 384 / Math.max(width, height));
+    canvas.width = Math.ceil(width * resolution);
+    canvas.height = Math.ceil(height * resolution);
+    const context = canvas.getContext('2d');
+    if (!context) return null;
+
+    const { width: columns, height: rows } = canvas;
+    const map = context.createImageData(columns, rows);
+    const halfWidth = width / 2;
+    const halfHeight = height / 2;
+
+    for (let row = 0, pixel = 0; row < rows; row++) {
+      const y = (row + 0.5) * height / rows - halfHeight;
+      const dy = Math.abs(y) - halfHeight + radius;
+      for (let column = 0; column < columns; column++, pixel += 4) {
+        const x = (column + 0.5) * width / columns - halfWidth;
+        const dx = Math.abs(x) - halfWidth + radius;
+        const outsideX = Math.max(dx, 0);
+        const outsideY = Math.max(dy, 0);
+        const cornerDistance = Math.hypot(outsideX, outsideY);
+        const distance = radius - cornerDistance - Math.min(Math.max(dx, dy), 0);
+        const bend = distance >= 0 && distance < rim ? 44 * (1 - distance / rim) ** 2 : 0;
+        const normalX = cornerDistance ? outsideX / cornerDistance : Number(dx > dy);
+        const normalY = cornerDistance ? outsideY / cornerDistance : Number(dy >= dx);
+        map.data[pixel] = 128 - bend * normalX * Math.sign(x);
+        map.data[pixel + 1] = 128 - bend * normalY * Math.sign(y);
+        map.data[pixel + 2] = 128;
+        map.data[pixel + 3] = 255;
+      }
+    }
+
+    context.putImageData(map, 0, 0);
+    return canvas.toDataURL();
+  }
+
+  function mountGlassOptics(stages) {
+    const surfaces = [];
+    for (const { stage } of stages) {
+      for (const [material, selector] of Object.entries(glassLayers)) {
+        stage.querySelectorAll(selector).forEach((surface) => {
+          surface.dataset.glass = material;
+          // Keep backdrop sampling stationary as the hero changes its featured panel.
+          if (!surface.matches('.lt-hero-card')) surfaces.push(surface);
+        });
+      }
+    }
+
+    if (!window.CSS?.supports('backdrop-filter', 'url("#slate-glass")') ||
+        !('IntersectionObserver' in window) || !('ResizeObserver' in window)) return;
+
+    const ns = 'http://www.w3.org/2000/svg';
+    const makeSvg = (tag, attributes) => {
+      const element = document.createElementNS(ns, tag);
+      for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+      return element;
+    };
+    const svg = makeSvg('svg', { width: 0, height: 0, 'aria-hidden': 'true', class: 'so-glass-filters' });
+    const defs = makeSvg('defs', {});
+    svg.append(defs);
+    document.querySelector('.so-body').append(svg);
+
+    const filters = new Map();
+    let nextId = 0;
+    const resize = new ResizeObserver((entries) => {
+      for (const { target, borderBoxSize } of entries) {
+        if (!filters.has(target)) continue;
+        const size = borderBoxSize?.[0];
+        const width = Math.round(size?.inlineSize ?? target.offsetWidth);
+        const height = Math.round(size?.blockSize ?? target.offsetHeight);
+        if (!width || !height) continue;
+        const cornerRadius = Number.parseFloat(getComputedStyle(target).borderTopLeftRadius) || 0;
+        const radius = Math.min(cornerRadius, width / 2, height / 2);
+        const clear = target.dataset.glass === 'clear';
+        const rim = Math.min(clear ? 13 : 11, height / 3);
+        const texture = glassDisplacement(width, height, radius, rim);
+        if (!texture) continue;
+
+        const id = 'so-glass-optics-' + nextId++;
+        const filter = makeSvg('filter', {
+          id, x: 0, y: 0, width, height, filterUnits: 'userSpaceOnUse',
+          'color-interpolation-filters': 'sRGB'
+        });
+        filter.append(makeSvg('feImage', {
+          href: texture, x: 0, y: 0, width, height, preserveAspectRatio: 'none', result: 'rim'
+        }), makeSvg('feDisplacementMap', {
+          in: 'SourceGraphic', in2: 'rim', scale: clear ? 53 : 40,
+          xChannelSelector: 'R', yChannelSelector: 'G'
+        }));
+        defs.append(filter);
+        filters.get(target)?.remove();
+        filters.set(target, filter);
+        target.style.setProperty('--so-optics', 'url("#' + id + '")');
+      }
+    });
+    const visible = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) {
+          if (filters.has(target)) continue;
+          filters.set(target, null);
+          resize.observe(target, { box: 'border-box' });
+        } else {
+          resize.unobserve(target);
+          target.style.removeProperty('--so-optics');
+          filters.get(target)?.remove();
+          filters.delete(target);
+        }
+      }
+    }, { rootMargin: '90px 0px' });
+    const transparency = matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)');
+    function syncOptics() {
+      if (!transparency.matches) {
+        surfaces.forEach((surface) => visible.observe(surface));
+        return;
+      }
+      visible.disconnect();
+      visible.takeRecords();
+      resize.disconnect();
+      for (const [surface, filter] of filters) {
+        surface.style.removeProperty('--so-optics');
+        filter?.remove();
+      }
+      filters.clear();
+    }
+    transparency.addEventListener('change', syncOptics);
+    syncOptics();
+  }
+
   /* ---------- Crisp 1.6px SF-Style Monochrome Vector Glyphs (NO AI Star) ---------- */
   const ICO = {
     check: '<svg class="lt-svg-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg>',
@@ -21,7 +156,6 @@
     clock: '<svg class="lt-svg-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="5.6"/><path d="M8 4.8V8l2.2 1.4"/></svg>',
     plus: '<svg class="lt-svg-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.2v9.6M3.2 8h9.6"/></svg>',
     paperclip: '<svg class="lt-svg-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M11.6 4.8 6.2 10.2a1.7 1.7 0 0 0 2.4 2.4l5.4-5.4a3.2 3.2 0 1 0-4.5-4.5L3.8 8.4a4.7 4.7 0 0 0 6.6 6.6l4-4"/></svg>',
-    compass: '<svg class="lt-svg-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="5.8"/><path d="m10.4 5.6-1.4 3.4-3.4 1.4 1.4-3.4 3.4-1.4Z" fill="currentColor" stroke="none"/></svg>'
   };
 
   /* ---------- Authentic Apple WWDC Damped Spring Integrator ---------- */
@@ -150,55 +284,54 @@
     }, 185);
   }
 
-  /* ---------- Generation-Safe One-Shot Scene Scheduler ---------- */
-  // Replaces setInterval teardown loops. Every scheduled beat is bound to a generation
-  // token; user interaction immediately cancels queued demo beats cleanly.
-  function createScene(handlers) {
-    let gen = 0;
-    let entered = false;
-    let demoCancelled = false;
-    let timers = [];
+  /* ---------- Automatic playback ---------- */
+  // Pause offscreen and clear any queued sub-timers between beats.
+  function createLoop(onTick, intervalMs = 0, { onStart, onStop, onSettleImmediate } = {}) {
+    let timer = null;
+    let beatTimers = [];
+    let active = false;
 
-    function clearTimers() {
-      timers.forEach(clearTimeout);
-      timers = [];
+    function clearBeats() {
+      beatTimers.forEach(clearTimeout);
+      beatTimers = [];
     }
 
-    function after(ms, cb) {
-      const myGen = gen;
-      const id = setTimeout(() => {
-        if (myGen !== gen || demoCancelled) return;
-        cb();
-      }, ms);
-      timers.push(id);
+    const ctx = {
+      after(ms, cb) {
+        if (!active) return;
+        const id = setTimeout(() => { if (active) cb(); }, ms);
+        beatTimers.push(id);
+      }
+    };
+
+    function runTick() {
+      if (!active) return;
+      clearBeats();
+      onTick?.(ctx);
     }
 
     return {
-      enter(forceReplay = false) {
-        if (entered && !forceReplay) return;
-        entered = true;
-        demoCancelled = false;
-        gen++;
-        clearTimers();
-        handlers.onEnter?.({ after });
+      start() {
+        if (active) return;
+        active = true;
+        onStart?.(ctx);
+        onTick?.(ctx);
+        if (intervalMs > 0) timer = setInterval(runTick, intervalMs);
       },
-      resetHidden() {
-        gen++;
-        clearTimers();
-        entered = false;
-        demoCancelled = false;
-        handlers.onResetHidden?.();
-      },
-      cancelDemo() {
-        demoCancelled = true;
-        clearTimers();
+      stop() {
+        if (!active) return;
+        active = false;
+        clearInterval(timer);
+        timer = null;
+        clearBeats();
+        onStop?.();
       },
       settleImmediate() {
-        gen++;
-        clearTimers();
-        entered = true;
-        demoCancelled = true;
-        handlers.onSettleImmediate?.();
+        active = false;
+        clearInterval(timer);
+        timer = null;
+        clearBeats();
+        onSettleImmediate?.();
       }
     };
   }
@@ -230,7 +363,7 @@
       ['05', 'What follows']
     ];
     const sideItems = nav.map(([num, label], idx) => `
-      <div class="lt-side-item lt-tap ${idx === activeStep ? 'is-active' : ''}" data-depth-nav="${idx}">
+      <div class="lt-side-item ${idx === activeStep ? 'is-active' : ''}">
         <span>${label}</span>
         <span style="font-size:10.5px;color:${idx === activeStep ? '#D91B28' : '#86868B'};font-variant-numeric:tabular-nums">${num}</span>
       </div>
@@ -263,7 +396,7 @@
   }
 
   /* ==========================================================================
-     ALL 29 PLAIN-ENGLISH LIGHT-MODE VISUAL BUILDERS
+     PRODUCT VISUAL BUILDERS
      ========================================================================== */
   const BUILDERS = {
     /* 01. HERO — Calm Pearl-Silk macOS Workspace With Spring Dock */
@@ -278,11 +411,11 @@
           </div>
           <div class="lt-menubar-r">
             <span class="lt-menubar-muted">Markets Eye</span>
-            <span style="font-variant-numeric:tabular-nums;font-weight:500">9:41</span>
+            <span data-hero-clock style="font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap"></span>
           </div>
         </div>
 
-        <div class="lt-hero-top lt-reveal" style="--d:20ms">
+        <div class="lt-hero-top">
           <div class="lt-pill">
             <span class="lt-badge-ico is-ink" style="width:18px;height:18px">${ICO.check}</span>
             <span>Q3 Profit <strong style="font-weight:600;margin-left:3px">+$340K</strong></span>
@@ -292,11 +425,12 @@
         </div>
 
         <div class="lt-hero-grid">
-          <div class="lt-card lt-glass lt-hero-card is-left lt-reveal" style="--d:80ms" data-hero-panel="0">
+          <div class="lt-hero-plate"></div>
+          <div class="lt-card lt-glass lt-hero-card is-left" data-hero-panel="0">
             <div class="lt-row-between">
               <div>
                 <div class="lt-kicker">Profit This Quarter</div>
-                <div class="lt-num lt-num-lg" style="margin-top:6px"><span data-hero-profit>+$340</span><span class="lt-unit">K</span></div>
+                <div class="lt-num lt-num-lg" style="margin-top:6px"><span>+$340</span><span class="lt-unit">K</span></div>
               </div>
               <span class="lt-tag is-soft">+12%</span>
             </div>
@@ -319,7 +453,7 @@
             </div>
           </div>
 
-          <div class="lt-card lt-glass lt-hero-card is-center is-guided lt-reveal" style="--d:40ms" data-hero-panel="1">
+          <div class="lt-card lt-glass lt-hero-card is-center is-guided" data-hero-panel="1">
             <div class="lt-row-between">
               <div>
                 <div class="lt-kicker">Decision Ready</div>
@@ -328,25 +462,25 @@
               <span class="lt-tag is-red">Due Fri</span>
             </div>
             <div style="display:flex;flex-direction:column;gap:8px">
-              <div class="lt-hero-opt" data-hero-opt="0">
+              <div class="lt-hero-opt">
                 <div style="display:flex;align-items:center;gap:10px">
-                  <span class="lt-badge-ico is-soft" style="width:21px;height:21px" data-hero-opt-ico="0">${ICO.check}</span>
+                  <span class="lt-badge-ico is-soft" style="width:21px;height:21px">${ICO.check}</span>
                   <div>
-                    <div style="font-weight:500;color:#515154" data-hero-opt-title="0">Buy Building</div>
+                    <div style="font-weight:500;color:#515154">Buy Building</div>
                     <div style="font-size:11px;color:#6E6E73;margin-top:2px">$1.4M upfront · 12 mo</div>
                   </div>
                 </div>
-                <span class="lt-num lt-num-sm" style="color:#6E6E73" data-hero-opt-val="0">4.5<span class="lt-unit"> yr</span></span>
+                <span class="lt-num lt-num-sm" style="color:#6E6E73">4.5<span class="lt-unit"> yr</span></span>
               </div>
-              <div class="lt-hero-opt is-picked" data-hero-opt="1">
+              <div class="lt-hero-opt is-picked">
                 <div style="display:flex;align-items:center;gap:10px">
-                  <span class="lt-badge-ico is-ink" style="width:21px;height:21px" data-hero-opt-ico="1">${ICO.check}</span>
+                  <span class="lt-badge-ico is-ink" style="width:21px;height:21px">${ICO.check}</span>
                   <div>
-                    <div style="font-weight:600;color:#1D1D1F" data-hero-opt-title="1">Rent Space</div>
+                    <div style="font-weight:600;color:#1D1D1F">Rent Space</div>
                     <div style="font-size:11px;color:#515154;margin-top:2px">$20K/mo · Ready in 3 wks</div>
                   </div>
                 </div>
-                <span class="lt-num lt-num-sm" style="color:#1D1D1F" data-hero-opt-val="1">2.1<span class="lt-unit"> yr</span></span>
+                <span class="lt-num lt-num-sm" style="color:#1D1D1F">2.1<span class="lt-unit"> yr</span></span>
               </div>
             </div>
             <div class="lt-row-between" style="padding-top:2px">
@@ -355,7 +489,7 @@
             </div>
           </div>
 
-          <div class="lt-card lt-glass lt-hero-card is-right lt-reveal" style="--d:120ms;align-items:center" data-hero-panel="2">
+          <div class="lt-card lt-glass lt-hero-card is-right" style="align-items:center" data-hero-panel="2">
             <div class="lt-row-between" style="width:100%">
               <div class="lt-kicker">Goals On Track</div>
               <span class="lt-tag is-soft">Q3</span>
@@ -363,7 +497,7 @@
             <div class="lt-dial-wrap" style="margin:auto">
               ${buildRadialTicks(32, 30, true)}
               <div class="lt-dial-center">
-                <div class="lt-num lt-num-lg"><span data-hero-pct>94</span><span class="lt-unit">%</span></div>
+                <div class="lt-num lt-num-lg"><span>94</span><span class="lt-unit">%</span></div>
                 <div class="lt-kicker">On Plan</div>
               </div>
             </div>
@@ -371,7 +505,7 @@
           </div>
         </div>
 
-        <div class="lt-hero-dock-wrap lt-reveal" style="--d:160ms">
+        <div class="lt-hero-dock-wrap">
           <div class="lt-dock">
             <div class="lt-dock-group" data-hero-dock-group>
               <span class="lt-dock-indicator" data-hero-dock-thumb></span>
@@ -457,8 +591,8 @@
           <div class="lt-macwin-body">
             <aside class="lt-sidebar">
               <div class="lt-side-group">Your Business</div>
-              <div class="lt-side-item lt-tap is-active" data-exec-side="0"><span>Today</span></div>
-              <div class="lt-side-item lt-tap" data-exec-side="1"><span>Decisions</span><span style="color:#D91B28;font-weight:600">2</span></div>
+              <div class="lt-side-item is-active" data-exec-side="0"><span>Today</span></div>
+              <div class="lt-side-item" data-exec-side="1"><span>Decisions</span><span style="color:#D91B28;font-weight:600">2</span></div>
               <div class="lt-side-item"><span>Companies</span><span style="opacity:0.55">3</span></div>
               <div class="lt-side-item"><span>Teams</span></div>
               <div class="lt-side-group" style="margin-top:8px">Advisory</div>
@@ -518,7 +652,7 @@
                 <div class="lt-kicker">Q3 Profit</div>
                 <div class="lt-num lt-num-lg" style="margin-top:4px"><span data-perf-num>+$340</span><span class="lt-unit">K</span></div>
               </div>
-              <div class="lt-switch lt-tap" data-perf-sw>
+              <div class="lt-switch" data-perf-sw>
                 <span>Why</span>
                 <span class="lt-switch-track"><span class="lt-switch-knob" data-perf-knob></span></span>
               </div>
@@ -575,7 +709,7 @@
       </div>
     `,
 
-    /* 06. MARKET — Porcelain Watch Dial + Interactive 3-Point Texas Market Scan */
+    /* 06. MARKET — Porcelain Watch Dial + 3-Point Texas Market Scan */
     'so-market': () => `
       <div class="lt-stage">
         <div class="lt-duo">
@@ -649,7 +783,7 @@
       `;
     },
 
-    /* 08. DECISION MATH — Interactive Spring Segmented Control Elevating Options */
+    /* 08. DECISION MATH — Spring Segmented Control Elevating Options */
     'so-decision-math': () => `
       <div class="lt-stage">
         <div class="lt-card lt-widget lt-widget-wide lt-reveal">
@@ -739,7 +873,7 @@
       </div>
     `,
 
-    /* 10. ACTION SPACE — Precision Dot-Matrix Waves + Interactive Horizon Pills */
+    /* 10. ACTION SPACE — Precision Dot-Matrix Waves + Horizon Pills */
     'so-action-space': () => {
       const dots = Array.from({ length: 56 }, (_, i) => {
         const col = i % 14;
@@ -776,7 +910,7 @@
       `;
     },
 
-    /* 11. DYNAMIC PLANNING — 100% GPU translate3d Rebalancing + Interactive Toggle */
+    /* 11. DYNAMIC PLANNING — 100% GPU translate3d Rebalancing + Toggle */
     'so-dynamic-planning': () => `
       <div class="lt-stage">
         <div class="lt-dyn-stack" data-dyn-stack>
@@ -846,7 +980,7 @@
       </div>
     `,
 
-    /* 13. CAPABILITY ATLAS — Interactive 2x2 Route Comparison */
+    /* 13. CAPABILITY ATLAS — 2x2 Route Comparison */
     'so-capability-atlas': () => `
       <div class="lt-stage">
         <div class="lt-card lt-widget lt-reveal">
@@ -1043,7 +1177,7 @@
             <div class="lt-track"><span class="lt-bar-fill" style="--p:0.82;--d:140ms"></span></div>
             <span class="lt-tag is-soft">On track</span>
           </div>
-          <div class="lt-dept-row is-interactive" data-dept-ops>
+          <div class="lt-dept-row" data-dept-ops>
             <div><div style="font-size:12.5px;font-weight:500">Operations</div><div class="lt-kicker">Site shortlist</div></div>
             <div class="lt-track"><span data-dept-bar style="--p:0.50;background:#D91B28"></span></div>
             <span class="lt-tag is-red" data-dept-tag>Needs help</span>
@@ -1057,7 +1191,7 @@
       </div>
     `,
 
-    /* 19. DECISION CONTINUITY — Interactive Scrubbable Memory Trace */
+    /* 19. DECISION CONTINUITY — Guided memory trace */
     'so-decision-continuity': () => `
       <div class="lt-stage">
         <div class="lt-card lt-widget lt-reveal">
@@ -1168,7 +1302,7 @@
       </div>
     `),
 
-    /* 22. DEPTH 03 — Interactive Split-Pane Evidence Inspector (NO Timer Overwrite!) */
+    /* 22. DEPTH 03 — Split-Pane Evidence Inspector */
     'so-depth-3': () => buildDepthShell(2, `
       <div class="lt-row-between">
         <div>
@@ -1274,7 +1408,7 @@
       </div>
     `),
 
-    /* 25. PERSPECTIVES — Interactive 3-Lens Focus */
+    /* 25. PERSPECTIVES — 3-Lens Focus */
     'so-perspectives': () => `
       <div class="lt-stage is-silk">
         <div class="lt-persp-wrap">
@@ -1324,7 +1458,7 @@
       </div>
     `,
 
-    /* 26. CONTINUITY — Interactive 4-Chapter Engagement Memory + GPU Vernier Ruler */
+    /* 26. CONTINUITY — 4-Chapter Engagement Memory + GPU Vernier Ruler */
     'so-continuity': () => {
       const ticks = Array.from({ length: 49 }, (_, i) => {
         const major = i % 16 === 0;
@@ -1367,7 +1501,7 @@
       `;
     },
 
-    /* 27. ENGAGEMENTS — Interactive Hub Synced With Page Engagement List */
+    /* 27. ENGAGEMENTS — Cycling focus hub */
     'so-engagements': () => {
       const items = [
         ['Audit', 'Done', 'is-soft'],
@@ -1398,171 +1532,73 @@
       `;
     },
 
-    /* 28. SLATE TERMINAL — Crisp Scenario Fan (NO SMIL Conveyor Dots!) */
     'so-slate-terminal': () => `
-      <div class="lt-stage">
-        <div class="lt-card lt-card-lg lt-term-console lt-reveal">
-          <div class="lt-row-between">
-            <div style="display:flex;align-items:center;gap:9px">
-              <span class="lt-badge-ico is-red" style="width:26px;height:26px">${ICO.compass}</span>
-              <div>
-                <div class="lt-heading">Slate Terminal</div>
-                <div class="lt-kicker">Explore Possible Futures</div>
-              </div>
-            </div>
-            <span class="lt-tag is-soft">4 Futures Tested</span>
-          </div>
-
-          <div class="lt-term-svg-box">
-            <div class="lt-pill lt-term-callout" style="padding:4px 11px;font-size:11px;border-color:rgba(217,27,40,0.28)">
-              <span style="color:#D91B28;font-weight:600">Best Path · +$14.8M</span>
-            </div>
-            <svg viewBox="0 0 460 110" fill="none">
-              <defs>
-                <linearGradient id="ltTermGlow" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#D91B28" stop-opacity="0.14"/>
-                  <stop offset="100%" stop-color="#D91B28" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-              <path class="lt-draw" style="--len:460;--d:80ms" d="M12 78 C 140 78, 280 94, 444 98" stroke="rgba(29,29,31,0.16)" stroke-width="1.6" stroke-linecap="round"/>
-              <path class="lt-draw" style="--len:460;--d:140ms" d="M12 78 C 150 74, 290 66, 444 62" stroke="rgba(29,29,31,0.26)" stroke-width="1.7" stroke-linecap="round"/>
-              <path class="lt-draw" style="--len:470;--d:200ms" d="M12 78 C 140 66, 290 46, 444 38" stroke="rgba(29,29,31,0.40)" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M12 78 C 138 58, 278 26, 444 14 L 444 106 L 12 106 Z" fill="url(#ltTermGlow)"/>
-              <path class="lt-draw" style="--len:490;--d:260ms" d="M12 78 C 138 58, 278 26, 444 14" stroke="#D91B28" stroke-width="2.5" stroke-linecap="round"/>
-              <circle cx="12" cy="78" r="4" fill="#1D1D1F"/>
-              <circle cx="444" cy="14" r="5" fill="#D91B28" stroke="#FFFFFF" stroke-width="2.2"/>
-            </svg>
-          </div>
-
-          <div class="lt-term-knobs">
-            <div class="lt-term-knob" data-term-knob="0">
-              <div class="lt-row-between" style="font-size:11px"><span class="lt-kicker">Budget</span><span style="font-weight:500">$2.4M</span></div>
-              <div class="lt-track"><span class="lt-bar-fill" style="--p:0.52;--d:180ms"></span></div>
-            </div>
-            <div class="lt-term-knob is-active" data-term-knob="1">
-              <div class="lt-row-between" style="font-size:11px"><span class="lt-kicker">Timing</span><span style="font-weight:500">Q2 Start</span></div>
-              <div class="lt-track"><span class="lt-bar-fill" style="--p:0.76;background:#D91B28;--d:250ms"></span></div>
-            </div>
-            <div class="lt-term-knob" data-term-knob="2">
-              <div class="lt-row-between" style="font-size:11px"><span class="lt-kicker">Risk</span><span style="font-weight:500">Low</span></div>
-              <div class="lt-track"><span class="lt-bar-fill" style="--p:0.88;background:#515154;--d:320ms"></span></div>
-            </div>
-          </div>
+      <div class="so-destination so-destination-terminal">
+        <img class="so-destination-monument" src="../../assets/terminal/hero-monument-poster.avif"
+          alt="" loading="lazy" decoding="async">
+        <div class="so-destination-terminal-copy">
+          <p class="so-destination-title">The Stockfish<br>of Business.</p>
+          <p class="so-destination-note">In development.</p>
         </div>
       </div>
     `,
 
-    /* 29. SPACE — Pure Sculptural Pearl-Silk Calm */
     'so-space': () => `
-      <div class="lt-stage is-space-silk">
-        <div class="lt-space-pill lt-reveal" style="--d:60ms">
-          <span class="lt-space-emblem"></span>
-          <span style="font-size:clamp(15px,2.4cqi,18px);font-weight:500;letter-spacing:-0.025em;color:#1D1D1F">Space</span>
-          <span style="width:1px;height:16px;background:rgba(29,29,31,0.16)"></span>
-          <span style="font-size:clamp(12px,1.8cqi,13.5px);color:#515154;letter-spacing:-0.01em">Forthcoming Frontier</span>
+      <div class="so-destination so-destination-space">
+        <picture class="so-destination-terrain">
+          <source media="(max-width: 680px)" srcset="../../assets/space/landscape-mobile.webp">
+          <img src="../../assets/space/landscape-desktop.webp" alt="" loading="lazy" decoding="async">
+        </picture>
+        <div class="so-destination-space-copy">
+          <p class="so-destination-title">Space is coming soon.</p>
+          <p class="so-destination-note">The universe is business.<br>We explore the universe.</p>
         </div>
       </div>
     `
   };
 
   /* ==========================================================================
-     APPLE-PRECISION CHOREOGRAPHY & INTERACTION CONTROLLERS (ALL 29 SLOTS)
+     AUTOMATIC SCENE PLAYBACK
      ========================================================================== */
   function attachScene(id, stage) {
-    // Wire clickable macOS sidebar inside #depth 01–05 to real page tabs
-    if (id.startsWith('so-depth-')) {
-      stage.querySelectorAll('[data-depth-nav]').forEach((item) => {
-        item.addEventListener('click', () => {
-          const targetIdx = Number(item.getAttribute('data-depth-nav'));
-          const tab = document.getElementById(`so-tab-${targetIdx}`);
-          if (tab && tab.getAttribute('aria-selected') !== 'true') {
-            tab.click();
-          }
-        });
-      });
-    }
-
     switch (id) {
-      /* 01. HERO */
+      /* 01. HERO — Living Spring Dock Focus Across Decisions <-> Profit <-> Goals */
       case 'so-hero': {
         const panels = [0, 1, 2].map(i => stage.querySelector(`[data-hero-panel="${i}"]`));
         const docks = [0, 1, 2].map(i => stage.querySelector(`[data-hero-dock="${i}"]`));
         const dockThumb = stage.querySelector('[data-hero-dock-thumb]');
-        const opts = [0, 1].map(i => stage.querySelector(`[data-hero-opt="${i}"]`));
-        const optIcos = [0, 1].map(i => stage.querySelector(`[data-hero-opt-ico="${i}"]`));
-        const optTitles = [0, 1].map(i => stage.querySelector(`[data-hero-opt-title="${i}"]`));
-        const optVals = [0, 1].map(i => stage.querySelector(`[data-hero-opt-val="${i}"]`));
-        const prof = stage.querySelector('[data-hero-profit]');
-        const pct = stage.querySelector('[data-hero-pct]');
+        const compact = matchMedia('(max-width: 960px)');
 
         let activePanel = 1;
-        const dockSpring = createSpring(1, { response: 0.36, dampingRatio: 0.94 }, (val) => {
+        let step = 0;
+        const dockSpring = createSpring(1, { response: 0.40, dampingRatio: 0.94 }, (val) => {
           if (dockThumb) dockThumb.style.transform = `translate3d(${val * 100}%, 0, 0)`;
         });
 
         function selectPanel(idx, immediate = false) {
-          const maxIdx = window.innerWidth <= 960 ? 1 : 2;
-          activePanel = Math.max(0, Math.min(maxIdx, idx));
+          activePanel = idx;
           panels.forEach((p, i) => p?.classList.toggle('is-guided', i === activePanel));
           docks.forEach((d, i) => d?.classList.toggle('is-active', i === activePanel));
           dockSpring.set(activePanel, immediate);
         }
 
-        function selectOption(optIdx) {
-          opts.forEach((o, i) => o?.classList.toggle('is-picked', i === optIdx));
-          optIcos.forEach((ic, i) => {
-            ic?.classList.toggle('is-ink', i === optIdx);
-            ic?.classList.toggle('is-soft', i !== optIdx);
-          });
-          optTitles.forEach((t, i) => {
-            if (!t) return;
-            t.style.fontWeight = i === optIdx ? '600' : '500';
-            t.style.color = i === optIdx ? '#1D1D1F' : '#515154';
-          });
-          optVals.forEach((v, i) => {
-            if (v) v.style.color = i === optIdx ? '#1D1D1F' : '#6E6E73';
-          });
-        }
-
-        const scene = createScene({
-          onEnter() {
-            selectPanel(1, true);
-            animateValue(prof, 260, 340, 0, '+$', '', 840);
-            animateValue(pct, 72, 94, 0, '', '', 840);
-          },
-          onSettleImmediate() {
-            selectPanel(1, true);
-            if (prof) prof.textContent = '+$340';
-            if (pct) pct.textContent = '94';
-          }
+        compact.addEventListener('change', () => {
+          if (compact.matches && activePanel === 2) selectPanel(1, true);
         });
 
-        docks.forEach((d, i) => d?.addEventListener('click', (e) => {
-          e.stopPropagation();
-          scene.cancelDemo();
-          selectPanel(i);
-        }));
-
-        panels.forEach((p, i) => p?.addEventListener('click', () => {
-          scene.cancelDemo();
-          selectPanel(i);
-        }));
-
-        opts.forEach((o, i) => o?.addEventListener('click', (e) => {
-          e.stopPropagation();
-          scene.cancelDemo();
-          selectPanel(1);
-          selectOption(i);
-        }));
-
-        window.addEventListener('resize', () => {
-          if (window.innerWidth <= 960 && activePanel > 1) selectPanel(1, true);
-        }, { passive: true });
-
-        return scene;
+        return createLoop(() => {
+          const order = compact.matches ? [1, 0] : [1, 0, 2];
+          selectPanel(order[step % order.length], step === 0);
+          step++;
+        }, 4100, {
+          onSettleImmediate() {
+            step = 0;
+            selectPanel(1, true);
+          }
+        });
       }
 
-      /* 02. SYSTEM PANORAMA */
+      /* 02. SYSTEM PANORAMA — Continuous Segmented Phase Cycle */
       case 'so-system': {
         const sides = [0, 1].map(i => stage.querySelector(`[data-sys-side="${i}"]`));
         const core = stage.querySelector('[data-sys-core]');
@@ -1571,48 +1607,43 @@
         const thumb = stage.querySelector('[data-sys-thumb]');
         const lRows = [0, 1, 2].map(i => stage.querySelector(`[data-sys-row="${i}"]`));
         const rRows = [0, 1, 2].map(i => stage.querySelector(`[data-sys-mrow="${i}"]`));
+        let idx = 0;
+        let arcDeg = 0;
 
-        const segSpring = createSpring(0, { response: 0.36, dampingRatio: 0.96 }, (val) => {
+        const segSpring = createSpring(0, { response: 0.38, dampingRatio: 0.95 }, (val) => {
           if (thumb) thumb.style.transform = `translate3d(${val * 100}%, 0, 0)`;
         });
 
-        function selectPhase(idx, immediate = false) {
-          tabs.forEach((t, i) => t?.classList.toggle('is-on', i === idx));
-          segSpring.set(idx, immediate);
-          sides.forEach(s => s?.classList.toggle('is-lit', idx === 0 || idx === 2));
-          core?.classList.toggle('is-lit', idx === 1);
-          lRows.forEach((r, i) => r?.classList.toggle('is-hi', i === idx));
-          rRows.forEach((r, i) => r?.classList.toggle('is-hi', i === idx));
-          if (arc) arc.style.transform = `rotate(${idx * 120}deg)`;
+        function selectPhase(nextIdx, immediate = false) {
+          tabs.forEach((t, i) => t?.classList.toggle('is-on', i === nextIdx));
+          segSpring.set(nextIdx, immediate);
+          sides.forEach(s => s?.classList.toggle('is-lit', nextIdx === 0 || nextIdx === 2));
+          core?.classList.toggle('is-lit', nextIdx === 1);
+          lRows.forEach((r, i) => r?.classList.toggle('is-hi', i === nextIdx));
+          rRows.forEach((r, i) => r?.classList.toggle('is-hi', i === nextIdx));
+          if (!immediate) arcDeg += 120;
+          if (arc) arc.style.transform = `rotate(${arcDeg}deg)`;
         }
 
-        const scene = createScene({
-          onEnter({ after }) {
-            selectPhase(0, true);
-            after(950, () => selectPhase(1));
-          },
-          onSettleImmediate() {
-            selectPhase(1, true);
-          }
+        return createLoop(() => {
+          selectPhase(idx % 3, idx === 0);
+          idx++;
+        }, 2800, {
+          onStop() { idx = 0; },
+          onSettleImmediate() { selectPhase(1, true); }
         });
-
-        tabs.forEach((t, i) => t?.addEventListener('click', () => {
-          scene.cancelDemo();
-          selectPhase(i);
-        }));
-
-        return scene;
       }
 
-      /* 03. EXECUTIVE OVERVIEW — Pure GPU FLIP Fold (ZERO Layout Thrash!) */
+      /* 03. EXECUTIVE OVERVIEW — Smooth GPU FLIP Ping-Pong Fold (All Updates <-> Needs You) */
       case 'so-executive': {
         const tabs = [0, 1].map(i => stage.querySelector(`[data-exec-tab="${i}"]`));
         const sideItems = [0, 1].map(i => stage.querySelector(`[data-exec-side="${i}"]`));
         const thumb = stage.querySelector('[data-exec-thumb]');
         const fold = stage.querySelector('[data-exec-fold]');
         const sigs = [0, 1].map(i => stage.querySelector(`[data-exec-sig="${i}"]`));
+        let cycle = 0;
 
-        const segSpring = createSpring(0, { response: 0.36, dampingRatio: 0.96 }, (val) => {
+        const segSpring = createSpring(0, { response: 0.38, dampingRatio: 0.96 }, (val) => {
           if (thumb) thumb.style.transform = `translate3d(${val * 100}%, 0, 0)`;
         });
 
@@ -1639,24 +1670,14 @@
           fold?.classList.toggle('is-focused', focused);
         }
 
-        const scene = createScene({
-          onEnter({ after }) {
-            setFocused(false, true);
-            after(1050, () => setFocused(true));
-          },
-          onSettleImmediate() {
-            setFocused(true, true);
-          }
+        const scene = createLoop((ctx) => {
+          setFocused(false, cycle === 0);
+          cycle++;
+          ctx.after(1350, () => setFocused(true));
+        }, 5400, {
+          onStop() { cycle = 0; },
+          onSettleImmediate() { setFocused(true, true); }
         });
-
-        tabs.forEach((t, i) => t?.addEventListener('click', () => {
-          scene.cancelDemo();
-          setFocused(i === 1);
-        }));
-        sideItems.forEach((s, i) => s?.addEventListener('click', () => {
-          scene.cancelDemo();
-          setFocused(i === 1);
-        }));
 
         if ('ResizeObserver' in window && fold) {
           new ResizeObserver(computeSignalOffsets).observe(fold);
@@ -1665,134 +1686,111 @@
         return scene;
       }
 
-      /* 04. PERFORMANCE — Live Apple iOS Switch */
+      /* 04. PERFORMANCE — Live Apple iOS Switch Ping-Pong */
       case 'so-performance': {
         const card = stage.querySelector('[data-perf-card]');
         const sw = stage.querySelector('[data-perf-sw]');
         const knob = stage.querySelector('[data-perf-knob]');
         const num = stage.querySelector('[data-perf-num]');
-        let isSplit = false;
+        let firstRun = true;
 
         const knobSpring = createSpring(0, { response: 0.30, dampingRatio: 0.88 }, (val) => {
           if (knob) knob.style.transform = `translate3d(${(val * 16).toFixed(2)}px, 0, 0)`;
         });
 
         function setSplit(on, immediate = false) {
-          isSplit = on;
           card?.classList.toggle('is-split', on);
           sw?.classList.toggle('is-on', on);
           knobSpring.set(on ? 1 : 0, immediate);
         }
 
-        const scene = createScene({
-          onEnter({ after }) {
-            setSplit(false, true);
-            animateValue(num, 220, 340, 0, '+$', '', 800);
-            after(950, () => setSplit(true));
-          },
+        return createLoop((ctx) => {
+          setSplit(false, firstRun);
+          if (firstRun) {
+            firstRun = false;
+            animateValue(num, 200, 340, 0, '+$', '', 820);
+          }
+          ctx.after(1250, () => setSplit(true));
+        }, 5200, {
           onSettleImmediate() {
             setSplit(true, true);
             if (num) num.textContent = '+$340';
           }
         });
-
-        sw?.addEventListener('click', () => {
-          scene.cancelDemo();
-          setSplit(!isSplit);
-        });
-
-        return scene;
       }
 
-      /* 05. PORTFOLIO — Tactile Wallet Consolidation */
+      /* 05. PORTFOLIO — Smooth Wallet Consolidation Cycle */
       case 'so-portfolio': {
         const wallet = stage.querySelector('[data-wallet]');
         const num = stage.querySelector('[data-wallet-num]');
         const toggle = stage.querySelector('[data-wallet-toggle]');
-        let merged = false;
 
         function setMerged(next, animateNum = false) {
-          merged = next;
           wallet?.classList.toggle('is-merged', next);
           if (toggle) {
             toggle.textContent = next ? 'Combined' : '2 Companies';
             toggle.classList.toggle('is-red', next);
           }
           if (animateNum && next) {
-            animateValue(num, 120, 216, 0, 'Save $', '', 740);
+            animateValue(num, 110, 216, 0, 'Save $', '', 760);
           } else if (num) {
-            num.textContent = next ? 'Save $216' : '$18K/mo + 42%';
-            const unit = num.nextElementSibling;
-            if (unit) unit.style.display = next ? '' : 'none';
+            num.textContent = next ? 'Save $216' : 'Save $110';
           }
-          if (next && num?.nextElementSibling) num.nextElementSibling.style.display = '';
         }
 
-        const scene = createScene({
-          onEnter({ after }) {
-            merged = false;
-            wallet?.classList.remove('is-merged');
-            if (toggle) { toggle.textContent = '2 Companies'; toggle.classList.remove('is-red'); }
-            if (num) num.textContent = 'Save $216';
-            after(900, () => setMerged(true, true));
-          },
+        return createLoop((ctx) => {
+          setMerged(false, false);
+          ctx.after(1250, () => setMerged(true, true));
+        }, 5200, {
           onSettleImmediate() {
             setMerged(true, false);
+            if (num) num.textContent = 'Save $216';
           }
         });
-
-        wallet?.addEventListener('click', () => {
-          scene.cancelDemo();
-          setMerged(!merged, !merged);
-        });
-
-        return scene;
       }
 
-      /* 06. MARKET — Porcelain Dial + Interactive Factor Rows */
+      /* 06. MARKET — Porcelain Dial + Guided 3-Point Texas Scan */
       case 'so-market': {
         const rows = [0, 1, 2].map(i => stage.querySelector(`[data-mkt-row="${i}"]`));
         const score = stage.querySelector('[data-mkt-score]');
+        let idx = 0;
+        let rolled = false;
 
-        function focusRow(idx) {
-          rows.forEach((r, i) => r?.classList.toggle('is-spot', i === idx));
+        function focusRow(target) {
+          rows.forEach((r, i) => r?.classList.toggle('is-spot', i === target));
         }
 
-        const scene = createScene({
-          onEnter() {
-            animateValue(score, 48, 82, 0, '', '', 840);
-            focusRow(2);
-          },
+        return createLoop(() => {
+          if (!rolled) {
+            rolled = true;
+            animateValue(score, 44, 82, 0, '', '', 860);
+          }
+          focusRow(idx % 3);
+          idx++;
+        }, 2200, {
+          onStop() { idx = 0; },
           onSettleImmediate() {
             if (score) score.textContent = '82';
             focusRow(2);
           }
         });
-
-        rows.forEach((r, i) => r?.addEventListener('click', () => {
-          scene.cancelDemo();
-          focusRow(i);
-        }));
-
-        return scene;
       }
 
-      /* 07. OPPORTUNITIES — Calm Unlock Cascade */
+      /* 07. OPPORTUNITIES — Living Unlock Cascade */
       case 'so-opportunities': {
         const top = stage.querySelector('[data-opp-top]');
         const hero = stage.querySelector('[data-opp-hero]');
         const val = stage.querySelector('[data-opp-val]');
 
-        return createScene({
-          onEnter({ after }) {
-            top?.classList.add('is-spot');
-            hero?.classList.remove('is-spot');
-            after(720, () => {
-              top?.classList.remove('is-spot');
-              hero?.classList.add('is-spot');
-              animateValue(val, 240, 600, 0, '+$', '', 780);
-            });
-          },
+        return createLoop((ctx) => {
+          top?.classList.add('is-spot');
+          hero?.classList.remove('is-spot');
+          ctx.after(1250, () => {
+            top?.classList.remove('is-spot');
+            hero?.classList.add('is-spot');
+            animateValue(val, 240, 600, 0, '+$', '', 780);
+          });
+        }, 5200, {
           onSettleImmediate() {
             top?.classList.remove('is-spot');
             hero?.classList.add('is-spot');
@@ -1801,55 +1799,43 @@
         });
       }
 
-      /* 08. DECISION MATH — Interactive Spring Segmented Control */
+      /* 08. DECISION MATH — Continuous Spring Segmented Control */
       case 'so-decision-math': {
         const tabs = [0, 1, 2].map(i => stage.querySelector(`[data-dm-tab="${i}"]`));
         const thumb = stage.querySelector('[data-dm-thumb]');
         const opts = [0, 1, 2].map(i => stage.querySelector(`[data-dm-opt="${i}"]`));
         const icos = [0, 1, 2].map(i => stage.querySelector(`[data-dm-ico="${i}"]`));
         const tags = [0, 1, 2].map(i => stage.querySelector(`[data-dm-tag="${i}"]`));
+        let idx = 0;
 
-        const segSpring = createSpring(0, { response: 0.36, dampingRatio: 0.96 }, (val) => {
+        const segSpring = createSpring(0, { response: 0.38, dampingRatio: 0.96 }, (val) => {
           if (thumb) thumb.style.transform = `translate3d(${val * 100}%, 0, 0)`;
         });
 
-        function selectPriority(idx, immediate = false) {
-          tabs.forEach((t, i) => t?.classList.toggle('is-on', i === idx));
-          segSpring.set(idx, immediate);
-          opts.forEach((o, i) => o?.classList.toggle('is-win', i === idx));
+        function selectPriority(target, immediate = false) {
+          tabs.forEach((t, i) => t?.classList.toggle('is-on', i === target));
+          segSpring.set(target, immediate);
+          opts.forEach((o, i) => o?.classList.toggle('is-win', i === target));
           icos.forEach((ic, i) => {
-            ic?.classList.toggle('is-red', i === idx);
-            ic?.classList.toggle('is-soft', i !== idx);
+            ic?.classList.toggle('is-red', i === target);
+            ic?.classList.toggle('is-soft', i !== target);
           });
           tags.forEach((tg, i) => {
-            tg?.classList.toggle('is-red', i === idx);
-            tg?.classList.toggle('is-soft', i !== idx);
+            tg?.classList.toggle('is-red', i === target);
+            tg?.classList.toggle('is-soft', i !== target);
           });
         }
 
-        const scene = createScene({
-          onEnter({ after }) {
-            selectPriority(1, true);
-            after(880, () => selectPriority(0));
-          },
-          onSettleImmediate() {
-            selectPriority(0, true);
-          }
+        return createLoop(() => {
+          selectPriority(idx % 3, idx === 0);
+          idx++;
+        }, 2700, {
+          onStop() { idx = 0; },
+          onSettleImmediate() { selectPriority(0, true); }
         });
-
-        tabs.forEach((t, i) => t?.addEventListener('click', () => {
-          scene.cancelDemo();
-          selectPriority(i);
-        }));
-        opts.forEach((o, i) => o?.addEventListener('click', () => {
-          scene.cancelDemo();
-          selectPriority(i);
-        }));
-
-        return scene;
       }
 
-      /* 09. SECOND OPINION — Clean Clause Inspection */
+      /* 09. SECOND OPINION — Guided 3-Clause Inspection Cycle */
       case 'so-second-opinion': {
         const rows = [0, 1, 2].map(i => stage.querySelector(`[data-so-row="${i}"]`));
         const status = stage.querySelector('[data-so-status]');
@@ -1865,33 +1851,33 @@
           if (status) { status.className = 'lt-tag is-red'; status.textContent = '1 term flagged'; }
         }
 
-        return createScene({
-          onEnter({ after }) {
-            after(260, () => {
-              rows[0]?.classList.add('is-checked');
-              ico0?.classList.remove('is-soft'); ico0?.classList.add('is-ink');
-            });
-            after(660, () => {
-              rows[1]?.classList.add('is-flagged');
-              if (status) { status.className = 'lt-tag is-red'; status.textContent = '1 term flagged'; }
-            });
-            after(1060, () => {
-              rows[2]?.classList.add('is-checked');
-              ico2?.classList.remove('is-soft'); ico2?.classList.add('is-ink');
-            });
-          },
-          onSettleImmediate: settleDone
-        });
+        return createLoop((ctx) => {
+          rows.forEach(r => r?.classList.remove('is-checked', 'is-flagged'));
+          ico0?.classList.remove('is-ink'); ico0?.classList.add('is-soft');
+          ico2?.classList.remove('is-ink'); ico2?.classList.add('is-soft');
+          if (status) { status.className = 'lt-tag is-soft'; status.textContent = 'Reviewing'; }
+
+          ctx.after(360, () => {
+            rows[0]?.classList.add('is-checked');
+            ico0?.classList.remove('is-soft'); ico0?.classList.add('is-ink');
+          });
+          ctx.after(1050, () => {
+            rows[1]?.classList.add('is-flagged');
+            if (status) { status.className = 'lt-tag is-red'; status.textContent = '1 term flagged'; }
+          });
+          ctx.after(1850, () => {
+            rows[2]?.classList.add('is-checked');
+            ico2?.classList.remove('is-soft'); ico2?.classList.add('is-ink');
+          });
+        }, 5400, { onSettleImmediate: settleDone });
       }
 
-      /* 10. ACTION SPACE — Domino Wave + Interactive Step Focus */
+      /* 10. ACTION SPACE — Domino Wave Sequence */
       case 'so-action-space': {
         const dots = [...stage.querySelectorAll('[data-as-dot]')];
         const steps = [1, 2, 3].map(n => stage.querySelector(`[data-as-step="${n}"]`));
-        let isolated = 0;
 
         function lightAll() {
-          isolated = 0;
           dots.forEach((d) => {
             const w = Number(d.dataset.asDot);
             d.classList.remove('is-dim');
@@ -1900,50 +1886,29 @@
           steps.forEach(s => s?.classList.add('is-lit'));
         }
 
-        function toggleWave(w) {
-          if (isolated === w) {
-            lightAll();
-            return;
-          }
-          isolated = w;
-          dots.forEach((d) => {
-            const dw = Number(d.dataset.asDot);
-            d.classList.add(`is-w${dw}`);
-            d.classList.toggle('is-dim', dw !== w);
-          });
-          steps.forEach((s, i) => s?.classList.toggle('is-lit', i + 1 === w));
-        }
+        const scene = createLoop((ctx) => {
+          dots.forEach(d => d.classList.remove('is-w1', 'is-w2', 'is-w3', 'is-dim'));
+          steps.forEach(s => s?.classList.remove('is-lit'));
 
-        const scene = createScene({
-          onEnter({ after }) {
-            const lightWave = (w) => {
-              dots.forEach(d => { if (Number(d.dataset.asDot) === w) d.classList.add(`is-w${w}`); });
-              steps[w - 1]?.classList.add('is-lit');
-            };
-            after(200, () => lightWave(1));
-            after(620, () => lightWave(2));
-            after(1040, () => lightWave(3));
-          },
-          onSettleImmediate: lightAll
-        });
-
-        steps.forEach((s, i) => s?.addEventListener('click', () => {
-          scene.cancelDemo();
-          toggleWave(i + 1);
-        }));
+          const lightWave = (w) => {
+            dots.forEach(d => { if (Number(d.dataset.asDot) === w) d.classList.add(`is-w${w}`); });
+            steps[w - 1]?.classList.add('is-lit');
+          };
+          ctx.after(220, () => lightWave(1));
+          ctx.after(950, () => lightWave(2));
+          ctx.after(1700, () => lightWave(3));
+        }, 5200, { onSettleImmediate: lightAll });
 
         return scene;
       }
 
-      /* 11. DYNAMIC PLANNING — 100% GPU translate3d Rebalancing */
+      /* 11. DYNAMIC PLANNING — Smooth GPU translate3d Rebalancing Cycle */
       case 'so-dynamic-planning': {
         const stack = stage.querySelector('[data-dyn-stack]');
         const cash = stage.querySelector('[data-dyn-cash]');
         const toggle = stage.querySelector('[data-dyn-toggle]');
-        let shifted = false;
 
         function setShifted(next, animate = true) {
-          shifted = next;
           stack?.classList.toggle('is-shifted', next);
           if (toggle) {
             toggle.textContent = next ? 'Plan updated' : 'Original plan';
@@ -1952,55 +1917,49 @@
           if (next) {
             animateValue(cash, 0, 240, 0, '+$', '', animate ? 760 : 0);
           } else if (cash) {
+            const prev = valueRafMap.get(cash);
+            if (prev) cancelAnimationFrame(prev);
             cash.textContent = '+$0';
           }
         }
 
-        const scene = createScene({
-          onEnter({ after }) {
-            setShifted(false, false);
-            after(950, () => setShifted(true, true));
-          },
-          onSettleImmediate() {
-            setShifted(true, false);
-          }
+        return createLoop((ctx) => {
+          setShifted(false, false);
+          ctx.after(1350, () => setShifted(true, true));
+        }, 5400, {
+          onSettleImmediate() { setShifted(true, false); }
         });
-
-        toggle?.addEventListener('click', () => {
-          scene.cancelDemo();
-          setShifted(!shifted, true);
-        });
-
-        return scene;
       }
 
-      /* 12. NEW UNDERTAKING — Clean 3-Step Cascade (NO Typewriter!) */
+      /* 12. NEW UNDERTAKING — Live 3-Step Focus Cycle */
       case 'so-new-undertaking': {
         const tiles = [0, 1, 2].map(i => stage.querySelector(`[data-nu-tile="${i}"]`));
+        let idx = 0;
 
-        const scene = createScene({
-          onEnter({ after }) {
-            after(280, () => tiles[0]?.classList.add('is-shown'));
-            after(420, () => tiles[1]?.classList.add('is-shown'));
-            after(560, () => tiles[2]?.classList.add('is-shown'));
-          },
-          onSettleImmediate() {
-            tiles.forEach(t => t?.classList.add('is-shown'));
-          }
-        });
-
-        tiles.forEach((t, i) => t?.addEventListener('click', () => {
-          scene.cancelDemo();
+        return createLoop((ctx) => {
           tiles.forEach((el, j) => {
             el?.classList.add('is-shown');
-            el?.classList.toggle('is-active', j === i);
+            el?.classList.toggle('is-active', j === (idx % 3));
           });
-        }));
-
-        return scene;
+          idx++;
+        }, 2300, {
+          onStart(ctx) {
+            tiles.forEach(t => t?.classList.remove('is-shown', 'is-active'));
+            ctx.after(140, () => tiles[0]?.classList.add('is-shown'));
+            ctx.after(280, () => tiles[1]?.classList.add('is-shown'));
+            ctx.after(420, () => tiles[2]?.classList.add('is-shown'));
+          },
+          onStop() { idx = 0; },
+          onSettleImmediate() {
+            tiles.forEach((t, j) => {
+              t?.classList.add('is-shown');
+              t?.classList.toggle('is-active', j === 1);
+            });
+          }
+        });
       }
 
-      /* 13. CAPABILITY ATLAS — Interactive 2x2 Route Selection */
+      /* 13. CAPABILITY ATLAS — Guided 2x2 Route Narrowing */
       case 'so-capability-atlas': {
         const tiles = [0, 1, 2, 3].map(i => stage.querySelector(`[data-ca-tile="${i}"]`));
         const status = stage.querySelector('[data-ca-status]');
@@ -2016,23 +1975,16 @@
           }
         }
 
-        const scene = createScene({
-          onEnter({ after }) {
-            after(200, () => tiles[0]?.classList.add('is-scan'));
-            after(480, () => { tiles[0]?.classList.remove('is-scan'); tiles[1]?.classList.add('is-scan'); });
-            after(760, () => { tiles[1]?.classList.remove('is-scan'); pickRoute(2); });
-          },
-          onSettleImmediate() {
-            pickRoute(2);
-          }
+        return createLoop((ctx) => {
+          tiles.forEach(t => t?.classList.remove('is-scan', 'is-picked'));
+          if (status) { status.className = 'lt-tag is-soft'; status.textContent = 'Evaluating 4'; }
+          ctx.after(200, () => tiles[0]?.classList.add('is-scan'));
+          ctx.after(720, () => { tiles[0]?.classList.remove('is-scan'); tiles[1]?.classList.add('is-scan'); });
+          ctx.after(1240, () => { tiles[1]?.classList.remove('is-scan'); tiles[3]?.classList.add('is-scan'); });
+          ctx.after(1760, () => { tiles[3]?.classList.remove('is-scan'); pickRoute(2); });
+        }, 5200, {
+          onSettleImmediate() { pickRoute(2); }
         });
-
-        tiles.forEach((t, i) => t?.addEventListener('click', () => {
-          scene.cancelDemo();
-          pickRoute(i);
-        }));
-
-        return scene;
       }
 
       /* 14. CONTEXT — Shared Brief Cascade Sync */
@@ -2053,30 +2005,31 @@
           if (label && i === 2) label.textContent = 'All synced';
         }
 
-        return createScene({
-          onEnter({ after }) {
-            [0, 1, 2].forEach((i) => after(340 + i * 280, () => syncRow(i)));
-          },
-          onSettleImmediate() {
-            [0, 1, 2].forEach(syncRow);
-          }
+        return createLoop((ctx) => {
+          rows.forEach(r => r?.classList.remove('is-done'));
+          icos.forEach(ic => { ic?.classList.remove('is-ink'); ic?.classList.add('is-soft'); });
+          if (count) { count.className = 'lt-tag is-soft'; count.textContent = '0 / 3 Synced'; }
+          if (label) label.textContent = 'Syncing…';
+          [0, 1, 2].forEach((i) => ctx.after(380 + i * 560, () => syncRow(i)));
+        }, 5200, {
+          onSettleImmediate() { [0, 1, 2].forEach(syncRow); }
         });
       }
 
-      /* 15. RESULTS — Dual Precision Rings (Draw Once, Rest Cleanly) */
+      /* 15. RESULTS — Dual Precision Rings Living Sweep */
       case 'so-results': {
         const box = stage.querySelector('[data-res-rings]');
         const pct = stage.querySelector('[data-res-pct]');
         const val = stage.querySelector('[data-res-val]');
 
-        return createScene({
-          onEnter({ after }) {
-            after(100, () => {
-              box?.classList.add('is-filled');
-              animateValue(pct, 60, 113, 0, '', '', 920);
-              animateValue(val, 180, 340, 0, '+$', '', 920);
-            });
-          },
+        return createLoop((ctx) => {
+          box?.classList.remove('is-filled');
+          ctx.after(220, () => {
+            box?.classList.add('is-filled');
+            animateValue(pct, 62, 113, 0, '', '', 920);
+            animateValue(val, 180, 340, 0, '+$', '', 920);
+          });
+        }, 5600, {
           onSettleImmediate() {
             box?.classList.add('is-filled');
             if (pct) pct.textContent = '113';
@@ -2085,23 +2038,27 @@
         });
       }
 
-      /* 16. CONTACT CONTEXT — Clean Message Arrival */
+      /* 16. CONTACT CONTEXT — Live Messages Typing -> Reply */
       case 'so-contact-context': {
         const client = stage.querySelector('[data-msg-client]');
         const me = stage.querySelector('[data-msg-me]');
         const body = stage.querySelector('[data-msg-body]');
+        const typingHtml = '<div class="lt-typing"><i></i><i></i><i></i></div>';
         const replyHtml = `<div>$180K above market. Counter-offer attached.</div><div style="display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:4px 10px;border-radius:999px;background:#F3F3F7;font-size:11px;color:#1D1D1F;font-weight:500">${ICO.doc}<span>Counter-Offer.pdf</span></div>`;
 
-        return createScene({
-          onEnter({ after }) {
-            after(180, () => client?.classList.add('is-shown'));
-            after(580, () => me?.classList.add('is-shown'));
-            after(1280, () => swapContent(body, replyHtml));
-          },
+        return createLoop((ctx) => {
+          client?.classList.remove('is-shown');
+          me?.classList.remove('is-shown');
+          if (body) { body.classList.remove('is-swapping'); body.innerHTML = typingHtml; }
+
+          ctx.after(200, () => client?.classList.add('is-shown'));
+          ctx.after(780, () => me?.classList.add('is-shown'));
+          ctx.after(1850, () => swapContent(body, replyHtml));
+        }, 6000, {
           onSettleImmediate() {
             client?.classList.add('is-shown');
             me?.classList.add('is-shown');
-            if (body) body.innerHTML = replyHtml;
+            if (body) { body.classList.remove('is-swapping'); body.innerHTML = replyHtml; }
           }
         });
       }
@@ -2109,13 +2066,11 @@
       /* 17. MEETINGS — Sequential Preparation Check-Off */
       case 'so-meetings': {
         const rows = [0, 1, 2].map(i => stage.querySelector(`[data-mtg-row="${i}"]`));
-        return createScene({
-          onEnter({ after }) {
-            [0, 1, 2].forEach((i) => after(280 + i * 280, () => rows[i]?.classList.add('is-checked')));
-          },
-          onSettleImmediate() {
-            rows.forEach(r => r?.classList.add('is-checked'));
-          }
+        return createLoop((ctx) => {
+          rows.forEach(r => r?.classList.remove('is-checked'));
+          [0, 1, 2].forEach((i) => ctx.after(380 + i * 640, () => rows[i]?.classList.add('is-checked')));
+        }, 5200, {
+          onSettleImmediate() { rows.forEach(r => r?.classList.add('is-checked')); }
         });
       }
 
@@ -2124,10 +2079,8 @@
         const ops = stage.querySelector('[data-dept-ops]');
         const bar = stage.querySelector('[data-dept-bar]');
         const tag = stage.querySelector('[data-dept-tag]');
-        let resolved = false;
 
         function setResolved(next) {
-          resolved = next;
           ops?.classList.toggle('is-resolved', next);
           if (bar) {
             bar.style.setProperty('--p', next ? '0.86' : '0.50');
@@ -2139,25 +2092,15 @@
           }
         }
 
-        const scene = createScene({
-          onEnter({ after }) {
-            setResolved(false);
-            after(1050, () => setResolved(true));
-          },
-          onSettleImmediate() {
-            setResolved(true);
-          }
+        return createLoop((ctx) => {
+          setResolved(false);
+          ctx.after(1450, () => setResolved(true));
+        }, 5400, {
+          onSettleImmediate() { setResolved(true); }
         });
-
-        ops?.addEventListener('click', () => {
-          scene.cancelDemo();
-          setResolved(!resolved);
-        });
-
-        return scene;
       }
 
-      /* 19. DECISION CONTINUITY — Interactive Milestone Scrubber */
+      /* 19. DECISION CONTINUITY — Guided Milestone Trace */
       case 'so-decision-continuity': {
         const line = stage.querySelector('[data-dc-line]');
         const nodes = [0, 1, 2].map(i => stage.querySelector(`[data-dc-node="${i}"]`));
@@ -2168,51 +2111,40 @@
           'Oct 14: March notes, numbers & options intact — zero rework.'
         ];
         const progs = ['0', '0.5', '1'];
+        let idx = 0;
 
-        function selectMilestone(idx, animateSwap = true) {
-          line?.style.setProperty('--prog', progs[idx]);
+        function selectMilestone(target, animateSwap = true) {
+          line?.style.setProperty('--prog', progs[target]);
           nodes.forEach((n, i) => {
-            n?.classList.toggle('is-passed', i < idx);
-            n?.classList.toggle('is-now', i === idx);
+            n?.classList.toggle('is-passed', i < target);
+            n?.classList.toggle('is-now', i === target);
           });
           if (note) {
-            if (animateSwap) swapContent(note, notes[idx]);
-            else note.textContent = notes[idx];
+            if (animateSwap) swapContent(note, notes[target]);
+            else note.textContent = notes[target];
           }
         }
 
-        const scene = createScene({
-          onEnter({ after }) {
-            after(180, () => selectMilestone(0, false));
-            after(620, () => selectMilestone(1, true));
-            after(1120, () => selectMilestone(2, true));
-          },
-          onSettleImmediate() {
-            selectMilestone(2, false);
-          }
+        return createLoop(() => {
+          selectMilestone(idx % 3, idx > 0);
+          idx++;
+        }, 2500, {
+          onStop() { idx = 0; },
+          onSettleImmediate() { selectMilestone(2, false); }
         });
-
-        nodes.forEach((n, i) => n?.addEventListener('click', () => {
-          scene.cancelDemo();
-          selectMilestone(i, true);
-        }));
-
-        return scene;
       }
 
-      /* 20. DEPTH 01 — Demand Surge Wave (ZERO Flash!) */
+      /* 20. DEPTH 01 — Demand Surge Wave */
       case 'so-depth-1': {
         const short = stage.querySelector('[data-d1-short]');
-        return createScene({
-          onEnter() {
-            requestAnimationFrame(() => {
-              stage.classList.add('is-animated');
-              animateValue(short, 14, 35, 0, '+', '', 780);
-            });
-          },
-          onResetHidden() {
-            stage.classList.remove('is-animated');
-          },
+        return createLoop((ctx) => {
+          stage.classList.remove('is-animated');
+          ctx.after(120, () => {
+            stage.classList.add('is-animated');
+            animateValue(short, 14, 35, 0, '+', '', 780);
+          });
+        }, 5800, {
+          onStop() { stage.classList.remove('is-animated'); },
           onSettleImmediate() {
             stage.classList.add('is-animated');
             if (short) short.textContent = '+35';
@@ -2222,20 +2154,16 @@
 
       /* 21. DEPTH 02 — Alternatives Cutoff */
       case 'so-depth-2': {
-        return createScene({
-          onEnter() {
-            requestAnimationFrame(() => stage.classList.add('is-animated'));
-          },
-          onResetHidden() {
-            stage.classList.remove('is-animated');
-          },
-          onSettleImmediate() {
-            stage.classList.add('is-animated');
-          }
+        return createLoop((ctx) => {
+          stage.classList.remove('is-animated');
+          ctx.after(120, () => stage.classList.add('is-animated'));
+        }, 5600, {
+          onStop() { stage.classList.remove('is-animated'); },
+          onSettleImmediate() { stage.classList.add('is-animated'); }
         });
       }
 
-      /* 22. DEPTH 03 — Pure Interactive Evidence Inspector (NO Timer Fight!) */
+      /* 22. DEPTH 03 — Guided Evidence Inspector */
       case 'so-depth-3': {
         const items = [0, 1, 2].map(i => stage.querySelector(`[data-d3-item="${i}"]`));
         const preview = stage.querySelector('[data-d3-preview]');
@@ -2263,31 +2191,23 @@
           }
         }
 
-        items.forEach((el, i) => el?.addEventListener('click', () => selectEvidence(i, true)));
-
-        return createScene({
-          onEnter() {
-            selectEvidence(current, false);
-          },
-          onSettleImmediate() {
-            selectEvidence(0, false);
-          }
+        return createLoop(() => {
+          selectEvidence((current + 1) % 3, true);
+        }, 3200, {
+          onStart() { selectEvidence(0, false); },
+          onSettleImmediate() { selectEvidence(0, false); }
         });
       }
 
       /* 23. DEPTH 04 — Sequential Action Chain */
       case 'so-depth-4': {
         const rows = [0, 1, 2, 3].map(i => stage.querySelector(`[data-d4-row="${i}"]`));
-        return createScene({
-          onEnter({ after }) {
-            [0, 1, 2, 3].forEach((i) => after(120 + i * 240, () => rows[i]?.classList.add('is-done')));
-          },
-          onResetHidden() {
-            rows.forEach(r => r?.classList.remove('is-done'));
-          },
-          onSettleImmediate() {
-            rows.forEach(r => r?.classList.add('is-done'));
-          }
+        return createLoop((ctx) => {
+          rows.forEach(r => r?.classList.remove('is-done'));
+          [0, 1, 2, 3].forEach((i) => ctx.after(260 + i * 520, () => rows[i]?.classList.add('is-done')));
+        }, 5400, {
+          onStop() { rows.forEach(r => r?.classList.remove('is-done')); },
+          onSettleImmediate() { rows.forEach(r => r?.classList.add('is-done')); }
         });
       }
 
@@ -2295,16 +2215,14 @@
       case 'so-depth-5': {
         const box = stage.querySelector('[data-d5-ring]');
         const pct = stage.querySelector('[data-d5-pct]');
-        return createScene({
-          onEnter() {
-            requestAnimationFrame(() => {
-              box?.classList.add('is-filled');
-              animateValue(pct, 36, 79, 0, '', '', 840);
-            });
-          },
-          onResetHidden() {
-            box?.classList.remove('is-filled');
-          },
+        return createLoop((ctx) => {
+          box?.classList.remove('is-filled');
+          ctx.after(180, () => {
+            box?.classList.add('is-filled');
+            animateValue(pct, 36, 79, 0, '', '', 840);
+          });
+        }, 5400, {
+          onStop() { box?.classList.remove('is-filled'); },
           onSettleImmediate() {
             box?.classList.add('is-filled');
             if (pct) pct.textContent = '79';
@@ -2312,111 +2230,111 @@
         });
       }
 
-      /* 25. PERSPECTIVES — Interactive 3-Lens Focus */
+      /* 25. PERSPECTIVES — 3-Lens Rotating Focus */
       case 'so-perspectives': {
         const cards = [0, 1, 2].map(i => stage.querySelector(`[data-persp-card="${i}"]`));
-        function focusCard(idx) {
-          cards.forEach((c, i) => c?.classList.toggle('is-focus', i === idx));
+        let idx = 0;
+
+        function focusCard(target) {
+          cards.forEach((c, i) => c?.classList.toggle('is-focus', i === target));
         }
 
-        cards.forEach((c, i) => {
-          c?.addEventListener('click', () => focusCard(i));
-          c?.addEventListener('pointerenter', () => {
-            if (window.innerWidth > 720) focusCard(i);
-          });
-        });
-
-        return createScene({
-          onEnter() { focusCard(0); },
+        return createLoop(() => {
+          focusCard(idx % 3);
+          idx++;
+        }, 2800, {
+          onStop() { idx = 0; },
           onSettleImmediate() { focusCard(0); }
         });
       }
 
-      /* 26. CONTINUITY — Interactive Vernier Ruler */
+      /* 26. CONTINUITY — Advancing Vernier Ruler Cycle */
       case 'so-continuity': {
         const chs = [0, 1, 2, 3].map(i => stage.querySelector(`[data-ct-ch="${i}"]`));
         const ticks = [...stage.querySelectorAll('[data-ct-tick]')];
         const stops = [8, 22, 36, 46];
+        let idx = 0;
 
-        function selectChapter(idx) {
-          const stop = stops[idx];
-          chs.forEach((c, i) => c?.classList.toggle('is-now', i === idx));
+        function selectChapter(target) {
+          const stop = stops[target];
+          chs.forEach((c, i) => c?.classList.toggle('is-now', i === target));
           ticks.forEach((t, i) => {
             t.classList.toggle('is-passed', i < stop);
             t.classList.toggle('is-now', i === stop);
           });
         }
 
-        const scene = createScene({
-          onEnter({ after }) {
-            selectChapter(0);
-            after(320, () => selectChapter(1));
-            after(680, () => selectChapter(2));
-          },
-          onSettleImmediate() {
-            selectChapter(2);
-          }
+        return createLoop(() => {
+          selectChapter(idx % 4);
+          idx++;
+        }, 2500, {
+          onStop() { idx = 0; },
+          onSettleImmediate() { selectChapter(2); }
         });
-
-        chs.forEach((c, i) => c?.addEventListener('click', () => {
-          scene.cancelDemo();
-          selectChapter(i);
-        }));
-
-        return scene;
       }
 
-      /* 27. ENGAGEMENTS — Synced Live With Page Engagement List */
+      /* 27. ENGAGEMENTS — Cycling focus hub */
       case 'so-engagements': {
         const rows = [...stage.querySelectorAll('[data-eng-row]')];
-        function focusRow(idx) {
-          rows.forEach((r, i) => r.classList.toggle('is-focus', i === idx));
+        let idx = 1;
+
+        function focusRow(target) {
+          rows.forEach((r, i) => r.classList.toggle('is-focus', i === target));
         }
 
-        rows.forEach((r, i) => {
-          r.addEventListener('click', () => focusRow(i));
-          r.addEventListener('pointerenter', () => focusRow(i));
-        });
-
-        // Live-sync with the real adjacent .so-engagement links
-        const pageLinks = [...document.querySelectorAll('.so-engagement-list .so-engagement')];
-        pageLinks.forEach((link, i) => {
-          link.addEventListener('pointerenter', () => focusRow(i));
-          link.addEventListener('focus', () => focusRow(i));
-        });
-
-        return createScene({
-          onEnter() { focusRow(1); },
+        return createLoop(() => {
+          focusRow(idx % rows.length);
+          idx++;
+        }, 2200, {
+          onStop() { idx = 1; },
           onSettleImmediate() { focusRow(1); }
         });
       }
 
-      /* 28. SLATE TERMINAL — Interactive Parameter Knobs */
-      case 'so-slate-terminal': {
-        const knobs = [...stage.querySelectorAll('[data-term-knob]')];
-        function focusKnob(idx) {
-          knobs.forEach((k, i) => k.classList.toggle('is-active', i === idx));
-        }
-        knobs.forEach((k, i) => k.addEventListener('click', () => focusKnob(i)));
-
-        return createScene({
-          onEnter() { focusKnob(1); },
-          onSettleImmediate() { focusKnob(1); }
+      case 'so-slate-terminal':
+      case 'so-space': {
+        const pause = () => stage.classList.remove('is-playing');
+        return createLoop(null, 0, {
+          onStart() { stage.classList.add('is-playing'); },
+          onStop: pause,
+          onSettleImmediate: pause
         });
       }
 
       default:
-        return createScene({});
+        return createLoop(() => {});
     }
   }
 
-  /* ---------- Mount All 29 Instruments + Clean Viewport & Depth Lifecycle ---------- */
+  function mountHeroClock(stage) {
+    const clock = stage.querySelector('[data-hero-clock]');
+    if (!clock) return;
+    let timer;
+
+    function refresh() {
+      window.clearTimeout(timer);
+      if (document.hidden) return;
+
+      const now = new Date();
+      clock.textContent = now.toLocaleTimeString(undefined, {
+        hour: 'numeric',
+        minute: '2-digit'
+      });
+      timer = window.setTimeout(refresh, 60000 - now.getTime() % 60000);
+    }
+
+    document.addEventListener('visibilitychange', refresh);
+    window.addEventListener('pageshow', refresh);
+    refresh();
+  }
+
+  /* ---------- Mount visuals and play animated scenes in view ---------- */
   function init() {
     const slots = document.querySelectorAll('.so-media[data-media-id]');
     if (!slots.length) return;
 
-    const scenes = new Map();
-    const depthScenes = new Map();
+    const loops = new Map();
+    const depthLoops = new Map();
     const stages = [];
 
     slots.forEach((slot) => {
@@ -2424,78 +2342,86 @@
       const builder = BUILDERS[id];
       if (!builder) return;
 
+      slot.inert = true;
       slot.innerHTML = builder();
       const stage = slot.firstElementChild;
       if (!stage) return;
 
-      const scene = attachScene(id, stage);
+      if (id === 'so-hero') mountHeroClock(stage);
+      const loop = attachScene(id, stage);
       if (id.startsWith('so-depth-')) {
         stage.classList.add('is-live');
         const panel = slot.closest('.so-depth-panel');
-        if (panel) depthScenes.set(panel, { stage, scene });
+        if (panel) depthLoops.set(panel, { stage, loop });
       } else {
-        scenes.set(stage, scene);
+        loops.set(stage, loop);
       }
 
-      stages.push({ id, slot, stage, scene });
+      stages.push({ id, slot, stage, loop });
     });
 
-    if (reduced || !('IntersectionObserver' in window)) {
-      stages.forEach(({ stage, scene }) => {
+    mountGlassOptics(stages);
+
+    function settleVisuals() {
+      for (const { stage, loop } of stages) {
         stage.classList.add('is-live', 'is-animated');
-        scene.settleImmediate();
-      });
-      return;
+        loop.settleImmediate();
+      }
     }
 
-    // One-shot calm entrance when each instrument enters view
+    if (!('IntersectionObserver' in window)) {
+      settleVisuals();
+      return;
+    }
+    if (reduced) settleVisuals();
+
+    const visibleSet = new Set();
+
+    // Play while visible (and pre-reveal 100px before viewport entry so cards NEVER show as empty gray boxes!),
+    // pausing completely when scrolled offscreen or tabbed away.
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
         const stage = entry.target;
-        stage.classList.add('is-live');
-        scenes.get(stage)?.enter();
-        io.unobserve(stage);
+        const loop = loops.get(stage);
+        if (entry.isIntersecting) {
+          visibleSet.add(stage);
+          stage.classList.add('is-live');
+          if (!document.hidden && !reduced) loop?.start();
+        } else {
+          visibleSet.delete(stage);
+          loop?.stop();
+        }
       });
-    }, { threshold: 0.18, rootMargin: '0px 0px -30px 0px' });
+    }, { rootMargin: '100px 0px 100px 0px', threshold: 0.01 });
 
     stages.forEach(({ id, stage }) => {
       if (id.startsWith('so-depth-')) return;
-      if (id === 'so-hero') {
-        requestAnimationFrame(() => {
-          stage.classList.add('is-live');
-          scenes.get(stage)?.enter();
-        });
-        return;
-      }
       io.observe(stage);
     });
 
-    // Clean #depth section + tab synchronization (ZERO flash on tab switch!)
     const depthSection = document.getElementById('depth');
-    if (depthSection && depthScenes.size) {
+    let syncDepth = null;
+    if (depthSection && depthLoops.size) {
       let depthVisible = false;
 
-      const syncDepth = () => {
-        depthScenes.forEach(({ scene }, panel) => {
+      syncDepth = () => {
+        depthLoops.forEach(({ loop }, panel) => {
           if (!panel) return;
           const isOutgoing = panel.classList.contains('me-stage-outgoing');
-          if (panel.hidden) {
-            scene.resetHidden();
-          } else if (depthVisible && !isOutgoing) {
-            scene.enter();
+          if (!document.hidden && !reduced && depthVisible && !panel.hidden && !isOutgoing) {
+            loop.start();
+          } else {
+            loop.stop();
           }
         });
       };
 
       new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting) {
-          depthVisible = true;
-          syncDepth();
-        }
-      }, { threshold: 0.16 }).observe(depthSection);
+        depthVisible = Boolean(entries[0]?.isIntersecting);
+        syncDepth();
+      }, { threshold: 0.14 }).observe(depthSection);
 
-      depthScenes.forEach((_, panel) => {
+      depthLoops.forEach((_, panel) => {
         if (!panel) return;
         new MutationObserver(syncDepth).observe(panel, {
           attributes: true,
@@ -2503,6 +2429,22 @@
         });
       });
     }
+
+    function syncPlayback() {
+      if (reduced) {
+        settleVisuals();
+        return;
+      }
+      visibleSet.forEach((stage) => {
+        const loop = loops.get(stage);
+        if (document.hidden) loop?.stop();
+        else loop?.start();
+      });
+      syncDepth?.();
+    }
+
+    reducedMq?.addEventListener?.('change', syncPlayback);
+    document.addEventListener('visibilitychange', syncPlayback);
   }
 
   if (document.readyState === 'loading') {
